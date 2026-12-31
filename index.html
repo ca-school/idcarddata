@@ -6,7 +6,6 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>ID Card Portal</title>
-<!-- Non-blocking connection warm-up hints for faster image CDN delivery -->
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 <link rel="dns-prefetch" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
@@ -14,7 +13,6 @@
 <style>
 /* =====================================================================
    TIMELESS PURE CSS SYSTEM — ZERO EXTERNAL CSS/FONT DEPENDENCIES
-   Built to stay crisp, fast, and reliable for 10–20+ years.
    ===================================================================== */
 :root {
   --bg: #f3f5fa;
@@ -186,7 +184,7 @@ button {
   font-weight: 600;
   white-space: nowrap;
   box-shadow: var(--shadow-xs);
-  transition: transform 0.12s var(--ease), background 0.14s var(--ease), border-color 0.14s var(--ease), box-shadow 0.14s var(--ease);
+  transition: transform 0.12s var(--ease), background 0.14s var(--ease), border-color 0.14s var(--ease);
 }
 
 .btn:hover {
@@ -281,6 +279,10 @@ button {
   animation: pulseDot 1s ease-in-out infinite;
 }
 
+.status-dot.err {
+  background: var(--danger);
+}
+
 @keyframes pulseDot {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
@@ -341,7 +343,7 @@ button {
   gap: 6px;
 }
 
-/* ==================== INLINE EXPANDABLE BARS (NO POPUPS) ==================== */
+/* ==================== INLINE EXPANDABLE BARS ==================== */
 .inline-panel {
   overflow: hidden;
   max-height: 0;
@@ -355,7 +357,7 @@ button {
 }
 
 .inline-panel.open {
-  max-height: 540px;
+  max-height: 560px;
   opacity: 1;
   margin-top: 9px;
   padding: 10px 12px;
@@ -424,7 +426,7 @@ button {
 .cld-badge.slow { background: var(--amber-soft); color: var(--amber); }
 .cld-badge.none { background: #e9edf5; color: var(--text-muted); }
 
-/* QR INLINE PANEL */
+/* ==================== 1-QR PHONE CAMERA PANEL ==================== */
 .qr-grid {
   display: flex;
   flex-wrap: wrap;
@@ -444,22 +446,24 @@ button {
   flex-shrink: 0;
 }
 
-.qr-box img, .qr-box canvas {
-  width: 100% !important;
-  height: 100% !important;
+.qr-box img,
+.qr-box canvas {
+  max-width: 100%;
+  max-height: 100%;
   display: block;
 }
 
 .qr-info {
-  flex: 1 1 240px;
+  flex: 1 1 260px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 7px;
 }
 
 .qr-title {
-  font-weight: 700;
   font-size: 13.5px;
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -469,29 +473,70 @@ button {
   line-height: 1.45;
 }
 
+.qr-note {
+  font-size: 11.2px;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 5px 8px;
+  line-height: 1.4;
+}
+
 .qr-link-box {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11px;
   color: var(--text-muted);
   background: #fff;
-  border: 1px dashed var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 6px 8px;
+  padding: 6px 9px;
   word-break: break-all;
 }
 
-/* ==================== DESKTOP STUDIO (INLINE PANEL) ==================== */
+/* ==================== DESKTOP STUDIO (CENTERED POPUP MODAL) ==================== */
+.studio-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(10, 15, 28, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+
+.studio-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .studio-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
   background: #101626;
   color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-lg);
   padding: 14px;
-  margin-bottom: 12px;
+  margin: 0;
   box-shadow: var(--shadow-lg);
+  transform: scale(0.95) translateY(8px);
+  transition: transform 0.22s var(--ease);
+}
+
+.studio-overlay.open .studio-card {
+  transform: scale(1) translateY(0);
 }
 
 .studio-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -500,10 +545,12 @@ button {
 
 .studio-title {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13.5px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  min-width: 0;
 }
 
 .studio-badge {
@@ -512,21 +559,22 @@ button {
   color: #dbeafe;
   padding: 2px 9px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
 }
 
 .studio-body {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  align-items: flex-start;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
 }
 
 .studio-stage {
   position: relative;
-  width: 266px;
-  height: 342px;
+  width: 238px;
+  height: 306px;
   border-radius: 12px;
   overflow: hidden;
   background: #020617;
@@ -536,7 +584,8 @@ button {
   touch-action: none;
 }
 
-.studio-video, .studio-canvas {
+.studio-video,
+.studio-canvas {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -593,7 +642,7 @@ button {
 }
 
 .studio-controls {
-  flex: 1 1 250px;
+  flex: 1 1 220px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -608,7 +657,7 @@ button {
 }
 
 .studio-slider-row label {
-  width: 82px;
+  width: 74px;
   font-weight: 600;
 }
 
@@ -620,11 +669,88 @@ button {
 .studio-btns {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
+.studio-icon-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s var(--ease), transform 0.12s var(--ease), border-color 0.14s var(--ease);
+}
+
+.studio-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.studio-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.studio-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.studio-icon-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.studio-icon-btn.snap-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  border-color: #93c5fd;
+  color: #fff;
+}
+
+.studio-icon-btn.snap-btn:hover {
+  background: var(--accent-dark);
+}
+
+.studio-icon-btn.save-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border-color: #6ee7b7;
+  color: #fff;
+}
+
+.studio-icon-btn.save-btn:hover {
+  background: #047857;
+}
+
+.studio-icon-btn.close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+}
+
+.studio-icon-btn.close-btn:hover {
+  background: rgba(239, 68, 68, 0.38);
+}
+
 .studio-hint {
-  font-size: 11.5px;
+  font-size: 11px;
   color: #94a3b8;
   line-height: 1.45;
 }
@@ -718,11 +844,11 @@ table.id-table {
   text-align: center;
 }
 
-/* VIEWER MODE: INVISIBLE CLICK-TO-COPY (NO BUTTON, NO ICON) */
+/* VIEWER MODE: INVISIBLE CLICK-TO-COPY */
 body.viewer-mode td.copyable.has-val {
   cursor: pointer;
   border-radius: 6px;
-  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+  transition: background 0.16s var(--ease);
 }
 
 body.viewer-mode td.copyable.has-val:hover {
@@ -788,10 +914,10 @@ body.admin-mode td.editable.is-empty .cell-text {
   font-weight: 500;
 }
 
-/* ==================== PHOTO BOX & SMOOTH SHIMMER LOADER ==================== */
+/* ==================== PHOTO BOX & SHIMMER LOADER ==================== */
 .photo-box {
   width: 56px;
-  height: 72px; /* 35:45 Indian passport ratio */
+  height: 72px;
   border-radius: 7px;
   overflow: hidden;
   background: #eef1f6;
@@ -834,7 +960,6 @@ body.admin-mode td.editable.is-empty .cell-text {
   to { transform: rotate(360deg); }
 }
 
-/* Image sits directly inside DOM box (NO detached lazy deadlock!) */
 .photo-img {
   position: absolute;
   inset: 0;
@@ -882,7 +1007,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   z-index: 4;
 }
 
-/* ==================== ACTION BUTTONS CELL (ADMIN ONLY) ==================== */
+/* ==================== ACTION ICON BUTTONS ==================== */
 .act-stack {
   display: flex;
   flex-wrap: wrap;
@@ -891,11 +1016,39 @@ body.admin-mode td.editable.is-empty .cell-text {
   align-items: center;
 }
 
-/* ==================== STATE BANNERS / EMPTY ==================== */
+.btn-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.btn-icon.del-confirm {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+  animation: pulseDot 0.9s ease-in-out infinite;
+}
+
+.btn-icon.del-confirm:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
 .state-box {
-  padding: 44px 18px;
   text-align: center;
-  color: var(--text-muted);
+  padding: 36px 16px;
 }
 
 .state-spinner {
@@ -1077,7 +1230,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   left: 50%;
   bottom: 20px;
   transform: translateX(-50%);
-  z-index: 200;
+  z-index: 220;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -1152,6 +1305,19 @@ body.admin-mode td.editable.is-empty .cell-text {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
   white-space: nowrap;
+}
+
+.pc-error-banner {
+  background: rgba(220, 38, 38, 0.9);
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 5;
 }
 
 .pc-viewport {
@@ -1410,7 +1576,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     background: #fff !important;
   }
 
-  .app-shell, .cell-editor, .lightbox, .toast-wrap, .phone-cam-screen {
+  .app-shell, .studio-overlay, .cell-editor, .lightbox, .toast-wrap, .phone-cam-screen {
     display: none !important;
   }
 
@@ -1502,7 +1668,6 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 }
 
-/* REDUCED MOTION RESPECT */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1529,7 +1694,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       </div>
 
       <div class="toolbar-actions">
-        <!-- Admin-only actions -->
         <button type="button" id="addRowBtn" class="btn btn-primary hidden">+ Add Row</button>
         <button type="button" id="saveAllBtn" class="btn btn-amber hidden">Save All (<span id="dirtyCount">0</span>)</button>
         <button type="button" id="phoneCamBtn" class="btn hidden">
@@ -1538,7 +1702,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         </button>
         <button type="button" id="cloudinaryBtn" class="btn hidden">Cloudinary</button>
 
-        <!-- Common actions -->
         <button type="button" id="refreshBtn" class="btn" title="Refresh data from sheet">Refresh</button>
         <button type="button" id="printToggleBtn" class="btn">Print</button>
         <button type="button" id="csvBtn" class="btn">CSV</button>
@@ -1550,7 +1713,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     <!-- EXACT CLASS SELECTOR BAR (NC to 8th ONLY) -->
     <div class="class-bar" id="classBar"></div>
 
-    <!-- INLINE ADMIN PIN PANEL (NO POPUP) -->
+    <!-- INLINE ADMIN PIN PANEL -->
     <div class="inline-panel" id="pinPanel">
       <form class="inline-row" id="pinForm" autocomplete="off">
         <span class="inline-label">Admin PIN:</span>
@@ -1561,7 +1724,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       </form>
     </div>
 
-    <!-- INLINE CLOUDINARY PANEL + PHOTO SOURCE DIAGNOSTICS & 1-CLICK MIGRATOR -->
+    <!-- INLINE CLOUDINARY PANEL + PHOTO SOURCE DIAGNOSTICS -->
     <div class="inline-panel" id="cloudinaryPanel">
       <form class="inline-row" id="cloudinaryForm" autocomplete="off">
         <span class="inline-label">Cloud Name:</span>
@@ -1585,7 +1748,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       </div>
     </div>
 
-    <!-- INLINE PRINT OPTIONS PANEL (NO POPUP) -->
+    <!-- INLINE PRINT OPTIONS PANEL -->
     <div class="inline-panel" id="printPanel">
       <div class="inline-row">
         <span class="inline-label">Print Current View (<span id="printCount">0</span>):</span>
@@ -1603,72 +1766,19 @@ body.admin-mode td.editable.is-empty .cell-text {
         </div>
         <div class="qr-info">
           <div class="qr-title">1-QR Phone Camera Link <span id="qrPeerBadge" class="inline-msg"></span></div>
-          <div class="qr-sub">Scan this QR once from your phone camera. It stays connected for the whole session — then click <b>Cam</b> on any student row to shoot 35:45 passport photos straight from desktop.</div>
+          <div class="qr-sub">Scan this QR once from your phone camera (keep both tabs open). Then tap the Camera icon on any student row to shoot 35×45 passport photos straight from desktop.</div>
+          <div class="qr-note">Note: Ye live link free public relay (<code>0.peerjs.com</code>) par chalta hai. Agar Jio/Airtel alag network par link error aaye, to same WiFi/Hotspot try karein — ya seedha phone par yehi site kholkar Upload/Camera icon se save karein (wo kabhi fail nahi hota).</div>
           <div class="qr-link-box" id="qrLinkText">Generating secure session link...</div>
           <div class="inline-row">
             <button type="button" class="btn btn-sm" id="copyPhoneLinkBtn">Copy Link</button>
-            <button type="button" class="btn btn-sm" id="regenQrBtn">New Link</button>
+            <button type="button" class="btn btn-sm" id="regenQrBtn">Retry / New Link</button>
             <button type="button" class="btn btn-danger-soft btn-sm hidden" id="disconnectPhoneBtn">Disconnect Phone</button>
             <button type="button" class="btn btn-sm" id="qrCloseBtn">Close</button>
           </div>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- DESKTOP PASSPORT PHOTO STUDIO (OPENS INLINE WHEN ADMIN CLICKS CAM/UP) -->
-  <div class="studio-card hidden" id="studioCard">
-    <div class="studio-head">
-      <div class="studio-title">
-        <span>Passport Studio (35×45)</span>
-        <span class="studio-badge" id="studioStudentLabel">Student</span>
-      </div>
-      <div class="inline-row">
-        <button type="button" class="btn btn-sm" id="studioPrevBtn">&larr; Prev</button>
-        <button type="button" class="btn btn-sm" id="studioNextBtn">Next &rarr;</button>
-        <button type="button" class="btn btn-danger-soft btn-sm" id="studioCloseBtn">Close</button>
-      </div>
-    </div>
-    <div class="studio-body">
-      <div class="studio-stage" id="studioStage">
-        <video id="studioVideo" class="studio-video hidden" autoplay playsinline muted></video>
-        <canvas id="studioCanvas" class="studio-canvas hidden" width="480" height="618"></canvas>
-        <div class="passport-guide" id="studioGuide">
-          <div class="passport-oval"></div>
-          <div class="passport-shoulders"></div>
-          <div class="passport-label" id="studioStageHint">Connect phone or upload photo</div>
-        </div>
-      </div>
-      <div class="studio-controls">
-        <div class="studio-btns">
-          <button type="button" class="btn btn-primary" id="studioSnapBtn">Click Photo (Space)</button>
-          <button type="button" class="btn hidden" id="studioRetakeBtn">Retake</button>
-          <label class="btn" style="cursor:pointer;">
-            Upload File
-            <input type="file" id="studioFileInput" accept="image/*" class="hidden">
-          </label>
-          <button type="button" class="btn" id="studioFlipBtn">Flip H</button>
-        </div>
-
-        <div class="studio-slider-row">
-          <label for="studioZoom">Zoom</label>
-          <input type="range" id="studioZoom" min="1" max="3.2" step="0.02" value="1">
-          <span id="studioZoomVal">1.0×</span>
-        </div>
-        <div class="studio-slider-row">
-          <label for="studioBright">Brightness</label>
-          <input type="range" id="studioBright" min="0.7" max="1.45" step="0.02" value="1">
-          <span id="studioBrightVal">100%</span>
-        </div>
-
-        <div class="studio-btns">
-          <button type="button" class="btn btn-emerald" id="studioSaveBtn" disabled>Save Photo</button>
-          <button type="button" class="btn btn-primary" id="studioSaveNextBtn" disabled>Save &amp; Next &rarr;</button>
-        </div>
-        <div class="studio-hint" id="studioStatusText">Drag image to center face inside the oval. Saved photos upload fast to Cloudinary (automatic Google Drive backup if needed).</div>
-      </div>
-    </div>
-  </div>
+  </div><!-- /.toolbar-card -->
 
   <!-- MAIN TABLE (FULL TEXT, ZERO ELLIPSIS, ZERO HORIZONTAL SCROLL) -->
   <div class="table-shell">
@@ -1689,6 +1799,65 @@ body.admin-mode td.editable.is-empty .cell-text {
         </tr>
       </tbody>
     </table>
+  </div>
+</div><!-- /.app-shell -->
+
+<!-- PASSPORT PHOTO STUDIO POPUP MODAL (OUTSIDE .app-shell — SINGLE STUDENT ONLY) -->
+<div class="studio-overlay" id="studioOverlay" role="dialog" aria-modal="true" aria-label="Passport camera studio">
+  <div class="studio-card" id="studioCard">
+    <div class="studio-head">
+      <div class="studio-title">
+        <span>Passport (35×45)</span>
+        <span class="studio-badge" id="studioStudentLabel">Student</span>
+      </div>
+      <button type="button" class="studio-icon-btn close-btn" id="studioCloseBtn" title="Close" aria-label="Close camera popup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="studio-body">
+      <div class="studio-stage" id="studioStage">
+        <video id="studioVideo" class="studio-video hidden" autoplay playsinline muted></video>
+        <canvas id="studioCanvas" class="studio-canvas hidden" width="480" height="618"></canvas>
+        <div class="passport-guide" id="studioGuide">
+          <div class="passport-oval"></div>
+          <div class="passport-shoulders"></div>
+          <div class="passport-label" id="studioStageHint">Connect phone or upload photo</div>
+        </div>
+      </div>
+      <div class="studio-controls">
+        <div class="studio-btns">
+          <button type="button" class="studio-icon-btn snap-btn" id="studioSnapBtn" title="Click Photo (Space)" aria-label="Click photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </button>
+          <button type="button" class="studio-icon-btn hidden" id="studioRetakeBtn" title="Retake Photo" aria-label="Retake photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          </button>
+          <label class="studio-icon-btn" title="Upload Photo File" aria-label="Upload photo file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <input type="file" id="studioFileInput" accept="image/*" class="hidden">
+          </label>
+          <button type="button" class="studio-icon-btn" id="studioFlipBtn" title="Flip Horizontal" aria-label="Flip image horizontally">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><polyline points="8 7 3 12 8 17 8 7"></polyline><polyline points="16 7 21 12 16 17 16 7"></polyline></svg>
+          </button>
+          <button type="button" class="studio-icon-btn save-btn" id="studioSaveBtn" title="Save Photo" aria-label="Save photo" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+
+        <div class="studio-slider-row">
+          <label for="studioZoom">Zoom</label>
+          <input type="range" id="studioZoom" min="1" max="3.2" step="0.02" value="1">
+          <span id="studioZoomVal">1.0×</span>
+        </div>
+        <div class="studio-slider-row">
+          <label for="studioBright">Brightness</label>
+          <input type="range" id="studioBright" min="0.7" max="1.45" step="0.02" value="1">
+          <span id="studioBrightVal">100%</span>
+        </div>
+
+        <div class="studio-hint" id="studioStatusText">Drag photo to center face inside oval, then tap ✓ to save.</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1724,7 +1893,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   </div>
 </div>
 
-<!-- PHONE REMOTE CAMERA FULLSCREEN (ACTIVATED ONLY BY ?cam=<peerId>) -->
+<!-- PHONE REMOTE CAMERA FULLSCREEN (ACTIVATED BY ?cam=<peerId>) -->
 <div class="phone-cam-screen hidden" id="phoneCamScreen">
   <div class="pc-top">
     <div class="pc-student" id="pcStudentName">Ready for photo</div>
@@ -1732,6 +1901,10 @@ body.admin-mode td.editable.is-empty .cell-text {
       <span class="status-dot busy" id="pcStatusDot"></span>
       <span id="pcStatusText">Connecting...</span>
     </div>
+  </div>
+  <div class="pc-error-banner hidden" id="pcErrorBanner">
+    <span id="pcErrorText">Connection failed</span>
+    <button type="button" class="btn btn-xs" id="pcRetryBtn" style="background:#fff;color:#b91c1c;border:none;">Retry</button>
   </div>
   <div class="pc-viewport">
     <video id="pcVideo" class="pc-video" autoplay playsinline muted></video>
@@ -1772,7 +1945,6 @@ body.admin-mode td.editable.is-empty .cell-text {
      ===================================================================== */
   const API_URL = 'https://script.google.com/macros/s/AKfycbwOmNyc9nVqyAaFBL2C33_3jBvju5fq7dEzoHEXGmIdDOVEqc-QOLlQ-vhrz_SNfR6j/exec';
 
-  // Exact requested class list ONLY
   const CLASSES = ['NC', 'LKG', 'UKG', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
 
   const STORAGE_KEYS = {
@@ -1798,7 +1970,14 @@ body.admin-mode td.editable.is-empty .cell-text {
     { key: 'address', label: "Address", shortLabel: "Address" }
   ];
 
-  // Viewer column widths sum EXACTLY to 100% — zero horizontal slide
+  const ICONS = {
+    save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>',
+    cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>',
+    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>',
+    del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>',
+    confirm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+  };
+
   const VIEWER_COLS = [
     { key: 'sr', label: '#', width: '3.5%', cls: 'center' },
     { key: 'photo', label: 'Photo', width: '7.5%', cls: 'center' },
@@ -1811,7 +1990,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     { key: 'address', label: 'Address', width: '22%' }
   ];
 
-  // Admin column widths sum EXACTLY to 100% — zero horizontal slide
   const ADMIN_COLS = [
     { key: 'sr', label: '#', width: '3%', cls: 'center' },
     { key: 'photo', label: 'Photo', width: '7%', cls: 'center' },
@@ -1846,8 +2024,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     backendSupportsPhotoUrl: true,
     backendSupportsBatchPhotos: true,
     migratingDrive: false,
-    // Fast photo cache & Drive fallback queue
-    photoMemCache: Object.create(null), // fileId -> dataUrl or direct CDN URL
+    photoMemCache: Object.create(null),
     photoFailed: new Set(),
     driveBatchQueue: [],
     driveBatchRunning: false,
@@ -1855,17 +2032,16 @@ body.admin-mode td.editable.is-empty .cell-text {
     activeSingleWorkers: 0,
     loadingList: false,
     loadError: '',
-    // Cell editor state
     editorRowId: null,
     editorField: null,
     editorAnchorTd: null,
-    // PeerJS phone cam state
     peer: null,
     peerId: '',
+    peerRetries: 0,
+    peerOpenTimer: null,
     phoneConn: null,
     phoneConnected: false,
     phoneRemoteStream: null,
-    // Studio state
     studioRowId: null,
     studioMode: 'idle',
     studioImage: null,
@@ -1882,7 +2058,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   };
 
   /* =====================================================================
-     DOM & STORAGE HELPERS
+     HELPERS
      ===================================================================== */
   const $ = (id) => document.getElementById(id);
 
@@ -1931,10 +2107,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     return idx === -1 ? 999 : idx;
   }
 
-  /**
-   * Auto-formats DOB digits into DD-MM-YYYY (2-2-4) format while typing or pasting.
-   * Keeps up to 8 numeric digits only and avoids trapping trailing dashes on backspace.
-   */
   function formatDobInput(val) {
     const digits = String(val ?? '').replace(/\D/g, '').slice(0, 8);
     if (digits.length <= 2) return digits;
@@ -1972,10 +2144,23 @@ body.admin-mode td.editable.is-empty .cell-text {
     return 'stu_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
   }
 
+  function describePeerError(err) {
+    const type = String((err && err.type) || '').toLowerCase();
+    if (type === 'peer-unavailable') return 'Desktop tab band hai ya purana QR hai — naya QR scan karein';
+    if (type === 'unavailable-id') return 'Session ID busy tha — naya link ban raha hai...';
+    if (type === 'network') return 'Signaling server (0.peerjs.com) se connection tut gaya';
+    if (type === 'server-error') return '0.peerjs.com server busy/down hai — thodi der baad retry karein';
+    if (type === 'socket-error' || type === 'socket-closed') return 'Network/WiFi ne live socket roka';
+    if (type === 'webrtc') return 'Jio/Airtel NAT ne live video roka — direct snap ya same WiFi try karein';
+    if (type === 'ssl-unavailable') return 'HTTPS URL par kholein';
+    if (type === 'browser-incompatible') return 'Chrome ya Safari browser mein kholein';
+    return (err && err.message) ? err.message : 'Connection error — retry karein';
+  }
+
   /* =====================================================================
-     TOAST
+     TOAST & CLIPBOARD
      ===================================================================== */
-  function showToast(msg, type = 'info', ms = 1700) {
+  function showToast(msg, type = 'info', ms = 1800) {
     const wrap = $('toastWrap');
     const el = document.createElement('div');
     el.className = 'toast' + (type === 'ok' ? ' ok' : type === 'err' ? ' err' : '');
@@ -1989,9 +2174,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     }, ms);
   }
 
-  /* =====================================================================
-     CLIPBOARD COPY
-     ===================================================================== */
   async function copyText(text) {
     const val = String(text ?? '');
     if (!val) return false;
@@ -2020,7 +2202,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     INDEXEDDB PHOTO CACHE (0ms INSTANT LOAD FOR LEGACY DRIVE PHOTOS)
+     INDEXEDDB PHOTO CACHE
      ===================================================================== */
   let idbPromise = null;
   function openPhotoDB() {
@@ -2111,14 +2293,12 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     CLOUDINARY HELPERS (FIXED FOLDER REGEX + FACE-CENTERED TINY THUMBS)
+     CLOUDINARY HELPERS
      ===================================================================== */
   function isCloudinaryUrl(url) {
     return typeof url === 'string' && url.includes('res.cloudinary.com') && url.includes('/upload/');
   }
 
-  // FIXED BUG: Previously folder names like "chanakya_id_cards" matched the transform regex
-  // and bypassed thumbnail compression (downloading huge originals instead of ~3 KB thumbs!).
   function optimizeCloudinaryUrl(url, thumb = true) {
     if (!isCloudinaryUrl(url)) return url;
     const parts = url.split('/upload/');
@@ -2202,10 +2382,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     FAST PHOTO RENDERER (ZERO LAZY-IMAGE DEADLOCK!)
-     1. Image is ALWAYS appended directly into the DOM box right away.
-     2. First 16 visible rows load eager + high priority for instant paint.
-     3. Cached images reveal in 0ms without flashing spinners.
+     FAST PHOTO RENDERER + DRIVE FALLBACK
      ===================================================================== */
   function attachLiveImgToBox(box, src, isEager = false, isPending = false, onFail = null) {
     const pendingBadge = isPending ? '<span class="pending-dot" title="Unsaved photo"></span>' : '';
@@ -2254,20 +2431,9 @@ body.admin-mode td.editable.is-empty .cell-text {
 
     box.appendChild(img);
     img.src = src;
-    if (img.complete && img.naturalWidth > 0) {
-      reveal();
-    }
+    if (img.complete && img.naturalWidth > 0) reveal();
   }
 
-  /* =====================================================================
-     FAST LEGACY GOOGLE DRIVE LOADER
-     Order:
-       1) IndexedDB Cache (0–2ms)
-       2) Direct Google CDN lh3.googleusercontent.com/d/{id}=w240 (~180ms!)
-       3) Direct drive.google.com/thumbnail?id={id}&sz=w240
-       4) Apps Script Batch `getPhotos` (10 per call — 10× faster!)
-       5) Fallback: Apps Script Single `getPhoto` (5 parallel workers)
-     ===================================================================== */
   function driveDirectUrl(fid, size = 240) {
     return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fid)}=w${size}`;
   }
@@ -2277,7 +2443,6 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   async function startFastDriveLoad(box, fid, isEager) {
-    // 1) Instant memory or IndexedDB cache check
     if (state.photoMemCache[fid]) {
       attachLiveImgToBox(box, state.photoMemCache[fid], isEager, false);
       return;
@@ -2292,20 +2457,16 @@ body.admin-mode td.editable.is-empty .cell-text {
     }
     if (!box.isConnected || box.dataset.fid !== fid) return;
 
-    // 2) Try fast direct Google CDN first (completely bypasses slow Apps Script!)
     const cdn1 = driveDirectUrl(fid, 240);
     attachLiveImgToBox(box, cdn1, isEager, false, () => {
       if (!box.isConnected || box.dataset.fid !== fid) return;
-      // 3) Try secondary Google Drive thumbnail CDN
       const cdn2 = driveThumbUrl(fid, 240);
       attachLiveImgToBox(box, cdn2, isEager, false, () => {
         if (!box.isConnected || box.dataset.fid !== fid) return;
-        // 4) Strict iframe / private file fallback -> Apps Script Batch Base64 queue
         enqueueDriveFallback(fid);
       });
     });
 
-    // Save working CDN URL into memory so re-renders / filters stay instant
     const imgEl = box.querySelector('img');
     if (imgEl) {
       imgEl.addEventListener('load', () => {
@@ -2347,7 +2508,6 @@ body.admin-mode td.editable.is-empty .cell-text {
                 }
               });
             } else {
-              // Deployed Code.gs is old (returned list instead of photos map) -> switch to parallel single
               state.backendSupportsBatchPhotos = false;
               state.driveBatchQueue.unshift(...chunk);
               break;
@@ -2363,7 +2523,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       }
     }
 
-    // Parallel single-file fallback (5 workers)
     while (state.activeSingleWorkers < 5 && state.driveBatchQueue.length > 0) {
       const fid = state.driveBatchQueue.shift();
       if (!fid || state.photoMemCache[fid] || state.driveSingleInFlight.has(fid)) continue;
@@ -2408,7 +2567,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     DATA LOADING (INSTANT CACHE FIRST, THEN LIVE SYNC)
+     DATA LOADING
      ===================================================================== */
   function sortRows(list) {
     return list.slice().sort((a, b) => {
@@ -2482,7 +2641,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     FILTERING, PHOTO STATS & RENDERING
+     FILTERING, STATS & RENDERING
      ===================================================================== */
   function updateCloudinaryStats() {
     let cld = 0, drv = 0, none = 0;
@@ -2581,13 +2740,11 @@ body.admin-mode td.editable.is-empty .cell-text {
       else if (dirty) tr.classList.add('row-dirty');
       if (state.savingRows.has(row.rowId)) tr.classList.add('row-saving');
 
-      // Sr #
       const tdSr = document.createElement('td');
       tdSr.className = 'sr-cell';
       tdSr.textContent = String(idx + 1);
       tr.appendChild(tdSr);
 
-      // Photo
       const tdPhoto = document.createElement('td');
       tdPhoto.dataset.col = 'photo';
       tdPhoto.className = 'center';
@@ -2616,7 +2773,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       tdPhoto.appendChild(box);
       tr.appendChild(tdPhoto);
 
-      // Data fields
       FIELDS.forEach((f) => {
         const td = document.createElement('td');
         td.dataset.col = f.key;
@@ -2656,17 +2812,16 @@ body.admin-mode td.editable.is-empty .cell-text {
         tr.appendChild(td);
       });
 
-      // Actions (Admin only)
       if (state.isAdmin) {
         const tdAct = document.createElement('td');
         tdAct.dataset.col = 'actions';
         tdAct.className = 'center';
         const isDelConfirm = state.deleteConfirmId === row.rowId;
         tdAct.innerHTML = `<div class="act-stack">
-          ${dirty ? `<button type="button" class="btn btn-amber btn-xs" data-act="save" data-id="${escHtml(row.rowId)}">Save</button>` : ''}
-          <button type="button" class="btn btn-xs" data-act="cam" data-id="${escHtml(row.rowId)}" title="Capture with Phone/Studio">Cam</button>
-          <button type="button" class="btn btn-xs" data-act="up" data-id="${escHtml(row.rowId)}" title="Upload photo file">Up</button>
-          <button type="button" class="btn btn-danger-soft btn-xs" data-act="del" data-id="${escHtml(row.rowId)}">${isDelConfirm ? 'Sure?' : 'Del'}</button>
+          ${dirty ? `<button type="button" class="btn btn-amber btn-icon" data-act="save" data-id="${escHtml(row.rowId)}" title="Save Row" aria-label="Save row">${ICONS.save}</button>` : ''}
+          <button type="button" class="btn btn-icon" data-act="cam" data-id="${escHtml(row.rowId)}" title="Capture Photo" aria-label="Capture photo">${ICONS.cam}</button>
+          <button type="button" class="btn btn-icon" data-act="up" data-id="${escHtml(row.rowId)}" title="Upload Photo" aria-label="Upload photo">${ICONS.upload}</button>
+          <button type="button" class="btn btn-danger-soft btn-icon${isDelConfirm ? ' del-confirm' : ''}" data-act="del" data-id="${escHtml(row.rowId)}" title="${isDelConfirm ? 'Tap again to confirm delete' : 'Delete Row'}" aria-label="${isDelConfirm ? 'Confirm delete' : 'Delete row'}">${isDelConfirm ? ICONS.confirm : ICONS.del}</button>
         </div>`;
         tr.appendChild(tdAct);
       }
@@ -2678,7 +2833,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     tbody.appendChild(frag);
     $('printCount').textContent = String(state.filteredRows.length);
 
-    // Kick off fast Drive CDN loads right after DOM is painted
     pendingDriveJobs.forEach((job) => startFastDriveLoad(job.box, job.fid, job.isEager));
   }
 
@@ -2708,7 +2862,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     INLINE PANELS (PIN / CLOUDINARY / PRINT / QR)
+     INLINE PANELS
      ===================================================================== */
   const PANEL_IDS = ['pinPanel', 'cloudinaryPanel', 'printPanel', 'qrPanel'];
 
@@ -2753,7 +2907,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       state.isAdmin = true;
       state.adminPin = clean;
       safeSet(STORAGE_KEYS.pin, clean);
-      // Sync Cloudinary config from backend if returned
       if (res && res.cloudinary && res.cloudinary.cloudName && res.cloudinary.uploadPreset) {
         state.cloudName = String(res.cloudinary.cloudName).trim();
         state.cloudPreset = String(res.cloudinary.uploadPreset).trim();
@@ -2799,17 +2952,15 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     1-CLICK ADMIN MIGRATION: OLD GOOGLE DRIVE PHOTOS -> FAST CLOUDINARY
+     DRIVE -> CLOUDINARY MIGRATION
      ===================================================================== */
   async function getDrivePhotoBlobForMigration(fid) {
-    // Try direct memory/IDB Base64 first
     let cached = state.photoMemCache[fid];
     if (!cached) cached = await idbGetPhoto(fid);
     if (cached && String(cached).startsWith('data:image')) {
       const b = dataUrlToBlob(cached);
       if (b) return b;
     }
-    // Fetch Base64 via Apps Script safely (avoids browser CORS taint on Drive CDN)
     const data = await apiGet({ action: 'getPhoto', fileId: fid });
     if (data && (data.dataUrl || data.base64)) {
       const dataUrl = data.dataUrl || `data:${data.mimeType || 'image/jpeg'};base64,${data.base64}`;
@@ -2877,7 +3028,7 @@ body.admin-mode td.editable.is-empty .cell-text {
         moved++;
         persistCache();
         updateCloudinaryStats();
-      } catch (err) {
+      } catch (_) {
         failed++;
       }
     }
@@ -2893,7 +3044,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     SMOOTH IN-PLACE POP-UP / POP-OUT CELL EDITOR (ADMIN)
+     SMOOTH IN-PLACE POP-UP CELL EDITOR
      ===================================================================== */
   function positionEditorOver(td, isClassField) {
     const ed = $('cellEditor');
@@ -3035,10 +3186,12 @@ body.admin-mode td.editable.is-empty .cell-text {
         if (dirty && !saveBtn) {
           saveBtn = document.createElement('button');
           saveBtn.type = 'button';
-          saveBtn.className = 'btn btn-amber btn-xs';
+          saveBtn.className = 'btn btn-amber btn-icon';
           saveBtn.dataset.act = 'save';
           saveBtn.dataset.id = rowId;
-          saveBtn.textContent = 'Save';
+          saveBtn.title = 'Save Row';
+          saveBtn.setAttribute('aria-label', 'Save row');
+          saveBtn.innerHTML = ICONS.save;
           stack.prepend(saveBtn);
         } else if (!dirty && saveBtn) {
           saveBtn.remove();
@@ -3073,7 +3226,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     ADD / SAVE / DELETE ROWS (CLOUDINARY FIRST + CLEAR WARNING ON FALLBACK)
+     ADD / SAVE / DELETE ROWS
      ===================================================================== */
   function addNewRow() {
     if (!state.isAdmin) return;
@@ -3169,7 +3322,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         if (res && res.rowId) resMap[res.rowId] = res;
       });
 
-      // If old Code.gs didn't store Cloudinary photoUrl, back up Base64 to Drive so photo is never lost
       const fallbackRows = [];
       for (const id of Object.keys(uploadedCloudUrls)) {
         const r = resMap[id];
@@ -3283,7 +3435,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     CSV EXPORT (UTF-8 BOM + EXCEL FORMULA SAFETY)
+     CSV EXPORT & PRINT
      ===================================================================== */
   function csvCell(v) {
     let s = String(v ?? '');
@@ -3320,9 +3472,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     showToast('CSV downloaded', 'ok');
   }
 
-  /* =====================================================================
-     A4 PRINT ENGINE (35x45mm PASSPORT PHOTOS OR REGISTER TABLE)
-     ===================================================================== */
   function waitForImages(container, maxMs = 3500) {
     const imgs = Array.from(container.querySelectorAll('img'));
     if (!imgs.length) return Promise.resolve();
@@ -3404,7 +3553,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     ON-DEMAND LAZY SCRIPT LOADER (OPTIONAL QR / PHONE CAM)
+     ON-DEMAND LAZY SCRIPT LOADER (PEERJS + QRCODE)
      ===================================================================== */
   function loadScriptWithFallback(urls) {
     return new Promise((resolve, reject) => {
@@ -3446,25 +3595,37 @@ body.admin-mode td.editable.is-empty .cell-text {
     return peerLibReady;
   }
 
-  const RTC_CONFIG = {
-    iceServers: [
-      { urls: 'stun:stun.l.google.com:19302' },
-      { urls: 'stun:stun1.l.google.com:19302' }
-    ]
+  // Multi-STUN configuration for cleaner NAT discovery across Indian ISPs
+  const PEER_OPTIONS = {
+    host: '0.peerjs.com',
+    port: 443,
+    path: '/',
+    secure: true,
+    debug: 0,
+    config: {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' },
+        { urls: 'stun:stun.cloudflare.com:3478' }
+      ]
+    }
   };
 
   /* =====================================================================
-     DESKTOP 1-QR PHONE CAMERA HUB
+     DESKTOP 1-QR PHONE CAMERA HUB (FIXED AUTO-RECONNECT & CLEAR ERRORS)
      ===================================================================== */
-  function updatePhoneStatusUI(connected, label) {
-    state.phoneConnected = connected;
-    $('phoneDot').className = 'status-dot' + (connected ? ' live' : '');
-    $('phoneBtnText').textContent = connected ? 'Phone Live' : 'Phone Cam';
-    $('disconnectPhoneBtn').classList.toggle('hidden', !connected);
+  function updatePhoneStatusUI(statusMode, label) {
+    // statusMode: 'connected' | 'waiting' | 'error' | 'idle'
+    state.phoneConnected = statusMode === 'connected';
+    const dot = $('phoneDot');
+    dot.className = 'status-dot' + (statusMode === 'connected' ? ' live' : statusMode === 'waiting' ? ' busy' : statusMode === 'error' ? ' err' : '');
+    $('phoneBtnText').textContent = statusMode === 'connected' ? 'Phone Live' : 'Phone Cam';
+    $('disconnectPhoneBtn').classList.toggle('hidden', statusMode !== 'connected');
     const badge = $('qrPeerBadge');
     if (label) {
       badge.textContent = ' · ' + label;
-      badge.className = 'inline-msg ' + (connected ? 'ok' : '');
+      badge.className = 'inline-msg ' + (statusMode === 'connected' ? 'ok' : statusMode === 'error' ? 'err' : '');
     } else {
       badge.textContent = '';
     }
@@ -3475,55 +3636,97 @@ body.admin-mode td.editable.is-empty .cell-text {
     return `${base}?cam=${encodeURIComponent(peerId)}`;
   }
 
+  function generateDesktopPeerId() {
+    return 'cid' + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6);
+  }
+
   async function initDesktopPhoneHub(forceNew = false) {
-    if (forceNew) disconnectPhone();
+    if (forceNew) {
+      disconnectPhone();
+      state.peerRetries = 0;
+    }
     openPanel('qrPanel');
 
     const qrBox = $('qrBox');
     qrBox.innerHTML = '<div class="state-spinner" style="margin:0"></div>';
     $('qrLinkText').textContent = 'Preparing secure link...';
+    updatePhoneStatusUI('waiting', 'Relay server se connect ho raha hai...');
 
     try {
       await Promise.all([ensurePeerLib(), ensureQrLib()]);
     } catch (_) {
-      qrBox.innerHTML = '<div style="font-size:11px;color:var(--danger);text-align:center;">CDN blocked. Use "Up" button to upload photos.</div>';
+      qrBox.innerHTML = '<div style="font-size:11px;color:var(--danger);text-align:center;">CDN blocked. Upload icon use karein.</div>';
       $('qrLinkText').textContent = 'Unable to load camera relay libraries.';
+      updatePhoneStatusUI('error', 'CDN blocked');
       return;
     }
 
-    if (state.peer && !forceNew && !state.peer.destroyed) {
+    if (state.peer && !forceNew && !state.peer.destroyed && !state.peer.disconnected && state.peerId) {
       renderQrCode(buildPhoneLink(state.peerId));
+      updatePhoneStatusUI(state.phoneConnected ? 'connected' : 'waiting', state.phoneConnected ? 'Connected!' : 'Waiting for phone scan...');
       return;
     }
 
-    state.peerId = 'cid' + Math.random().toString(36).slice(2, 9);
-    const peer = new window.Peer(state.peerId, { config: RTC_CONFIG });
+    clearTimeout(state.peerOpenTimer);
+    try { if (state.peer && !state.peer.destroyed) state.peer.destroy(); } catch (_) {}
+
+    state.peerId = generateDesktopPeerId();
+    const peer = new window.Peer(state.peerId, PEER_OPTIONS);
     state.peer = peer;
 
+    // 14-second watchdog in case 0.peerjs.com hangs silently
+    state.peerOpenTimer = setTimeout(() => {
+      if (state.peer === peer && !peer.open) {
+        updatePhoneStatusUI('error', '0.peerjs.com slow/unreachable — "Retry / New Link" dabayein');
+      }
+    }, 14000);
+
     peer.on('open', (id) => {
+      clearTimeout(state.peerOpenTimer);
       state.peerId = id;
+      state.peerRetries = 0;
       renderQrCode(buildPhoneLink(id));
-      updatePhoneStatusUI(false, 'Waiting for phone scan...');
+      updatePhoneStatusUI('waiting', 'Ready — Phone se QR scan karein');
     });
 
     peer.on('connection', (conn) => {
+      if (state.phoneConn && state.phoneConn !== conn) {
+        try { state.phoneConn.close(); } catch (_) {}
+      }
       state.phoneConn = conn;
+
       conn.on('open', () => {
-        updatePhoneStatusUI(true, 'Connected!');
+        updatePhoneStatusUI('connected', 'Connected!');
         showToast('Phone camera connected!', 'ok');
         sendStudentNameToPhone();
         closePanel('qrPanel');
-        if (state.studioRowId && state.studioMode === 'live') {
-          $('studioStageHint').textContent = 'Live Phone View';
+        if (state.studioRowId && state.studioMode !== 'edit') {
+          $('studioStageHint').textContent = 'Tap Camera icon or Space';
+          $('studioSnapBtn').classList.remove('hidden');
         }
       });
+
       conn.on('data', (msg) => {
-        if (msg && msg.type === 'photo' && msg.dataUrl) {
+        if (!msg) return;
+        if (msg.type === 'ping') {
+          try { conn.send({ type: 'pong' }); } catch (_) {}
+          return;
+        }
+        if (msg.type === 'photo' && msg.dataUrl) {
           loadImageIntoStudio(msg.dataUrl);
         }
       });
+
       conn.on('close', () => {
-        updatePhoneStatusUI(false, 'Disconnected');
+        if (state.phoneConn === conn) {
+          state.phoneConn = null;
+          state.phoneRemoteStream = null;
+          updatePhoneStatusUI('waiting', 'Phone disconnected — dubara scan ya page refresh karein');
+        }
+      });
+
+      conn.on('error', (err) => {
+        updatePhoneStatusUI('error', describePeerError(err));
       });
     });
 
@@ -3540,8 +3743,28 @@ body.admin-mode td.editable.is-empty .cell-text {
       });
     });
 
-    peer.on('error', () => {
-      updatePhoneStatusUI(false, 'Link error — click New Link');
+    peer.on('disconnected', () => {
+      if (state.peer !== peer || peer.destroyed) return;
+      if (state.peerRetries < 3) {
+        state.peerRetries++;
+        updatePhoneStatusUI('waiting', `Reconnecting (${state.peerRetries}/3)...`);
+        setTimeout(() => {
+          try { if (state.peer === peer && !peer.destroyed) peer.reconnect(); } catch (_) {}
+        }, 1800 * state.peerRetries);
+      } else {
+        updatePhoneStatusUI('error', 'Server disconnected — "Retry / New Link" dabayein');
+      }
+    });
+
+    peer.on('error', (err) => {
+      clearTimeout(state.peerOpenTimer);
+      if (err && err.type === 'unavailable-id' && state.peerRetries < 3) {
+        state.peerRetries++;
+        initDesktopPhoneHub(true);
+        return;
+      }
+      const readable = describePeerError(err);
+      updatePhoneStatusUI('error', readable);
     });
   }
 
@@ -3574,16 +3797,18 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   function disconnectPhone() {
+    clearTimeout(state.peerOpenTimer);
     try { if (state.phoneConn) state.phoneConn.close(); } catch (_) {}
     try { if (state.peer) state.peer.destroy(); } catch (_) {}
     state.phoneConn = null;
     state.peer = null;
     state.phoneRemoteStream = null;
-    updatePhoneStatusUI(false, '');
+    state.peerId = '';
+    updatePhoneStatusUI('idle', '');
   }
 
   /* =====================================================================
-     DESKTOP 35:45 PASSPORT STUDIO CROPPER
+     DESKTOP 35:45 PASSPORT STUDIO POPUP (SINGLE STUDENT — NO PREV/NEXT)
      ===================================================================== */
   function openStudio(rowId) {
     const row = getRow(rowId);
@@ -3602,13 +3827,17 @@ body.admin-mode td.editable.is-empty .cell-text {
     $('studioBright').value = '1';
     $('studioBrightVal').textContent = '100%';
     $('studioSaveBtn').disabled = true;
-    $('studioSaveNextBtn').disabled = true;
     $('studioRetakeBtn').classList.add('hidden');
-    $('studioCard').classList.remove('hidden');
 
-    const label = [getVal(row, 'studentName') || 'Unnamed', normalizeClass(getVal(row, 'studentClass')), getVal(row, 'rollNo') ? `#${getVal(row, 'rollNo')}` : ''].filter(Boolean).join(' · ');
+    const label = [
+      getVal(row, 'studentName') || 'Unnamed',
+      normalizeClass(getVal(row, 'studentClass')),
+      getVal(row, 'rollNo') ? `#${getVal(row, 'rollNo')}` : ''
+    ].filter(Boolean).join(' · ');
     $('studioStudentLabel').textContent = label || 'Student';
-    $('studioCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    $('studioOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
 
     sendStudentNameToPhone();
     if (state.phoneRemoteStream) {
@@ -3617,7 +3846,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       state.studioMode = 'idle';
       $('studioVideo').classList.add('hidden');
       $('studioCanvas').classList.add('hidden');
-      $('studioStageHint').textContent = state.phoneConnected ? 'Tap Click Photo or Upload File' : 'Click Phone Cam (QR) or Upload File';
+      $('studioStageHint').textContent = state.phoneConnected ? 'Tap Camera icon or Upload' : 'Connect Phone Cam or Upload';
       $('studioSnapBtn').classList.toggle('hidden', !state.phoneConnected);
     }
   }
@@ -3630,12 +3859,12 @@ body.admin-mode td.editable.is-empty .cell-text {
     $('studioSnapBtn').classList.remove('hidden');
     $('studioRetakeBtn').classList.add('hidden');
     $('studioSaveBtn').disabled = true;
-    $('studioSaveNextBtn').disabled = true;
     $('studioStageHint').textContent = 'Align face in oval · Press Space';
   }
 
   function closeStudio() {
-    $('studioCard').classList.add('hidden');
+    $('studioOverlay').classList.remove('open');
+    document.body.style.overflow = '';
     state.studioRowId = null;
     state.studioMode = 'idle';
     state.studioImage = null;
@@ -3661,7 +3890,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       $('studioSnapBtn').classList.add('hidden');
       $('studioRetakeBtn').classList.remove('hidden');
       $('studioSaveBtn').disabled = false;
-      $('studioSaveNextBtn').disabled = false;
       $('studioStageHint').textContent = 'Drag to center face';
       drawStudioCanvas();
     };
@@ -3704,7 +3932,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       tmp.width = vid.videoWidth;
       tmp.height = vid.videoHeight;
       tmp.getContext('2d').drawImage(vid, 0, 0);
-      loadImageIntoStudio(tmp.toDataURL('image/jpeg', 0.92));
+      loadImageIntoStudio(tmp.toDataURL('image/jpeg', 0.9));
     } else {
       $('studioFileInput').click();
     }
@@ -3714,7 +3942,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
   }
 
-  async function commitStudioPhoto(advanceNext = false) {
+  async function commitStudioPhoto() {
     if (!state.studioRowId || !state.studioImage) return;
     const rowId = state.studioRowId;
     drawStudioCanvas();
@@ -3729,31 +3957,13 @@ body.admin-mode td.editable.is-empty .cell-text {
     updateDirtyToolbar();
 
     $('studioSaveBtn').disabled = true;
-    $('studioSaveNextBtn').disabled = true;
     await saveRows([rowId]);
-
-    if (advanceNext) {
-      stepStudioStudent(1);
-    } else if (state.phoneRemoteStream) {
-      showStudioLiveVideo();
-    } else {
-      closeStudio();
-    }
-  }
-
-  function stepStudioStudent(delta) {
-    const idx = state.filteredRows.findIndex((r) => r.rowId === state.studioRowId);
-    if (idx === -1) return;
-    const nextIdx = idx + delta;
-    if (nextIdx >= 0 && nextIdx < state.filteredRows.length) {
-      openStudio(state.filteredRows[nextIdx].rowId);
-    } else {
-      showToast(delta > 0 ? 'Last student reached!' : 'First student reached');
-    }
+    closeStudio();
   }
 
   /* =====================================================================
      PHONE REMOTE CAMERA MODE (?cam=<peerId>)
+     Fixed race condition: waits for peer.open before calling desktop!
      ===================================================================== */
   async function startPhoneRemoteMode(hostPeerId) {
     $('appShell').classList.add('hidden');
@@ -3761,14 +3971,43 @@ body.admin-mode td.editable.is-empty .cell-text {
 
     const statusDot = $('pcStatusDot');
     const statusText = $('pcStatusText');
+    const errBanner = $('pcErrorBanner');
+    const errText = $('pcErrorText');
+
     let facing = 'environment';
     let stream = null;
     let torchOn = false;
     let dataConn = null;
     let peer = null;
+    let keepAliveTimer = null;
+    let connectWatchdog = null;
+    let retries = 0;
+
+    function setPcStatus(mode, text, errorMsg = '') {
+      statusDot.className = 'status-dot' + (mode === 'live' ? ' live' : mode === 'err' ? ' err' : ' busy');
+      statusText.textContent = text;
+      if (errorMsg) {
+        errText.textContent = errorMsg;
+        errBanner.classList.remove('hidden');
+      } else {
+        errBanner.classList.add('hidden');
+      }
+    }
+
+    function sendVideoCallIfReady() {
+      if (peer && peer.open && !peer.destroyed && stream) {
+        try { peer.call(hostPeerId, stream); } catch (_) {}
+      }
+    }
 
     async function openCamera() {
-      if (stream) stream.getTracks().forEach((t) => t.stop());
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setPcStatus('err', 'HTTPS needed', 'Camera ke liye HTTPS Chrome/Safari mein link kholein.');
+        return;
+      }
+      if (stream) {
+        try { stream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+      }
       try {
         stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 1646 } },
@@ -3792,19 +4031,16 @@ body.admin-mode td.editable.is-empty .cell-text {
         }
         torchOn = false;
         $('pcTorchBtn').classList.remove('on');
-        if (peer && !peer.destroyed) {
-          try { peer.call(hostPeerId, stream); } catch (_) {}
-        }
+        sendVideoCallIfReady();
       } catch (_) {
-        statusText.textContent = 'Camera blocked';
-        showToast('Allow camera permission', 'err', 3000);
+        setPcStatus('err', 'Cam blocked', 'Browser permission mein Camera Allow karein (Chrome/Safari use karein).');
       }
     }
 
     function sendHighResSnap() {
       const vid = $('pcVideo');
       if (!vid.videoWidth || !dataConn || !dataConn.open) {
-        showToast('Waiting for desktop link...', 'err');
+        showToast('Desktop link connect nahi hai — Retry dabayein', 'err');
         return;
       }
       const vw = vid.videoWidth;
@@ -3818,7 +4054,8 @@ body.admin-mode td.editable.is-empty .cell-text {
         sh = Math.round(vw / targetRatio);
         sy = Math.round((vh - sh) / 2);
       }
-      const outW = Math.min(900, sw);
+      // Lightweight ~50-80 KB crisp JPEG so DataChannel stays instant even on mobile data
+      const outW = Math.min(720, sw);
       const outH = Math.round(outW / targetRatio);
       const c = document.createElement('canvas');
       c.width = outW;
@@ -3829,7 +4066,7 @@ body.admin-mode td.editable.is-empty .cell-text {
         ctx.scale(-1, 1);
       }
       ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, outW, outH);
-      const dataUrl = c.toDataURL('image/jpeg', 0.86);
+      const dataUrl = c.toDataURL('image/jpeg', 0.82);
       try {
         dataConn.send({ type: 'photo', dataUrl });
         showToast('Photo sent to desktop!', 'ok');
@@ -3839,17 +4076,34 @@ body.admin-mode td.editable.is-empty .cell-text {
       }
     }
 
-    await openCamera();
+    function connectToDesktop() {
+      clearTimeout(connectWatchdog);
+      clearInterval(keepAliveTimer);
+      try { if (dataConn) dataConn.close(); } catch (_) {}
+      try { if (peer && !peer.destroyed) peer.destroy(); } catch (_) {}
+      dataConn = null;
 
-    try {
-      await ensurePeerLib();
-      peer = new window.Peer({ config: RTC_CONFIG });
+      setPcStatus('busy', 'Connecting...');
+
+      peer = new window.Peer(PEER_OPTIONS);
+      connectWatchdog = setTimeout(() => {
+        if (!dataConn || !dataConn.open) {
+          setPcStatus('err', 'Timeout', 'Desktop connect nahi hua — same WiFi/Hotspot ya naya QR try karein.');
+        }
+      }, 15000);
+
       peer.on('open', () => {
         dataConn = peer.connect(hostPeerId, { reliable: true });
         dataConn.on('open', () => {
-          statusDot.className = 'status-dot live';
-          statusText.textContent = 'Live';
-          if (stream) { try { peer.call(hostPeerId, stream); } catch (_) {} }
+          clearTimeout(connectWatchdog);
+          retries = 0;
+          setPcStatus('live', 'Live');
+          sendVideoCallIfReady();
+          keepAliveTimer = setInterval(() => {
+            if (dataConn && dataConn.open) {
+              try { dataConn.send({ type: 'ping' }); } catch (_) {}
+            }
+          }, 15000);
         });
         dataConn.on('data', (msg) => {
           if (!msg) return;
@@ -3857,18 +4111,50 @@ body.admin-mode td.editable.is-empty .cell-text {
           if (msg.type === 'student' && msg.label) $('pcStudentName').textContent = msg.label;
         });
         dataConn.on('close', () => {
-          statusDot.className = 'status-dot busy';
-          statusText.textContent = 'Disconnected';
+          clearInterval(keepAliveTimer);
+          setPcStatus('err', 'Disconnected', 'Desktop se link cut gaya — Retry dabayein.');
+        });
+        dataConn.on('error', (err) => {
+          setPcStatus('err', 'Link error', describePeerError(err));
         });
       });
-      peer.on('error', () => {
-        statusDot.className = 'status-dot busy';
-        statusText.textContent = 'Link error';
+
+      peer.on('disconnected', () => {
+        if (peer && !peer.destroyed && retries < 2) {
+          retries++;
+          setPcStatus('busy', `Retry ${retries}/2`);
+          setTimeout(() => {
+            try { if (peer && !peer.destroyed) peer.reconnect(); } catch (_) {}
+          }, 1500);
+        }
       });
-    } catch (_) {
-      statusText.textContent = 'Offline';
+
+      peer.on('error', (err) => {
+        clearTimeout(connectWatchdog);
+        setPcStatus('err', 'Link error', describePeerError(err));
+      });
     }
 
+    await openCamera();
+
+    try {
+      await ensurePeerLib();
+      connectToDesktop();
+    } catch (_) {
+      setPcStatus('err', 'Offline', 'Relay library load nahi hui — internet check karein.');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && (!dataConn || !dataConn.open)) {
+        if (window.Peer) connectToDesktop();
+      }
+    });
+
+    $('pcRetryBtn').addEventListener('click', () => {
+      retries = 0;
+      if (window.Peer) connectToDesktop();
+      else ensurePeerLib().then(connectToDesktop).catch(() => {});
+    });
     $('pcShutterBtn').addEventListener('click', sendHighResSnap);
     $('pcFlipBtn').addEventListener('click', () => {
       facing = facing === 'environment' ? 'user' : 'environment';
@@ -3973,7 +4259,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     });
     $('logoutBtn').addEventListener('click', logoutAdmin);
 
-    // Cloudinary panel + 1-click migration
     $('cloudinaryBtn').addEventListener('click', () => {
       $('cldNameInput').value = state.cloudName;
       $('cldPresetInput').value = state.cloudPreset;
@@ -4013,7 +4298,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       showToast(ok ? 'Phone link copied!' : 'Copy failed', ok ? 'ok' : 'err');
     });
 
-    // Main table delegation
     $('tableBody').addEventListener('click', async (e) => {
       const actBtn = e.target.closest('[data-act]');
       if (actBtn) {
@@ -4062,7 +4346,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         return;
       }
 
-      // Viewer Mode: invisible click-to-copy for filled fields ONLY
       if (!state.isAdmin && td.dataset.copyField) {
         const sel = window.getSelection ? String(window.getSelection()).trim() : '';
         if (sel.length > 0) return;
@@ -4109,7 +4392,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         val = formatDobInput(val);
         if (el.value !== val) {
           el.value = val;
-          // Restore caret right after the same digit count so mid-text edits stay smooth
           let newPos = 0;
           let seen = 0;
           while (newPos < val.length && seen < digitsBefore) {
@@ -4122,6 +4404,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       setDraftField(state.editorRowId, state.editorField, val);
       autoSizeEditorTextarea();
     });
+
     $('cellEditorInput').addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -4135,6 +4418,7 @@ body.admin-mode td.editable.is-empty .cell-text {
         closeCellEditor();
       }
     });
+
     $('cellEditorPills').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-pick-cls]');
       if (!btn || !state.editorRowId) return;
@@ -4161,10 +4445,10 @@ body.admin-mode td.editable.is-empty .cell-text {
       window.visualViewport.addEventListener('resize', repositionIfOpen);
     }
 
-    // Studio bindings
     $('studioCloseBtn').addEventListener('click', closeStudio);
-    $('studioPrevBtn').addEventListener('click', () => stepStudioStudent(-1));
-    $('studioNextBtn').addEventListener('click', () => stepStudioStudent(1));
+    $('studioOverlay').addEventListener('click', (e) => {
+      if (e.target === $('studioOverlay')) closeStudio();
+    });
     $('studioSnapBtn').addEventListener('click', triggerStudioSnap);
     $('studioRetakeBtn').addEventListener('click', () => {
       if (state.phoneRemoteStream) showStudioLiveVideo();
@@ -4191,8 +4475,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       $('studioBrightVal').textContent = `${Math.round(state.studioBright * 100)}%`;
       drawStudioCanvas();
     });
-    $('studioSaveBtn').addEventListener('click', () => commitStudioPhoto(false));
-    $('studioSaveNextBtn').addEventListener('click', () => commitStudioPhoto(true));
+    $('studioSaveBtn').addEventListener('click', commitStudioPhoto);
 
     const sc = $('studioCanvas');
     sc.addEventListener('pointerdown', (e) => {
@@ -4229,6 +4512,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       } else if (e.key === 'Escape') {
         closeLightbox();
         closeCellEditor();
+        closeStudio();
       } else if (e.code === 'Space' && state.studioRowId && state.studioMode === 'live') {
         const tag = (document.activeElement && document.activeElement.tagName) || '';
         if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
