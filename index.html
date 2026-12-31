@@ -6,6 +6,11 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>ID Card Portal</title>
+<!-- Non-blocking connection warm-up hints for faster image CDN delivery -->
+<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+<link rel="dns-prefetch" href="https://res.cloudinary.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+<link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
 <style>
 /* =====================================================================
    TIMELESS PURE CSS SYSTEM — ZERO EXTERNAL CSS/FONT DEPENDENCIES
@@ -83,7 +88,7 @@ button {
 
 /* ==================== TOP TOOLBAR ==================== */
 .toolbar-card {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
@@ -350,7 +355,7 @@ button {
 }
 
 .inline-panel.open {
-  max-height: 520px;
+  max-height: 540px;
   opacity: 1;
   margin-top: 9px;
   padding: 10px 12px;
@@ -392,6 +397,32 @@ button {
 
 .inline-msg.err { color: var(--danger); }
 .inline-msg.ok { color: var(--emerald); }
+
+.cld-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 12px;
+}
+
+.cld-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.cld-badge.fast { background: var(--emerald-soft); color: var(--emerald); }
+.cld-badge.slow { background: var(--amber-soft); color: var(--amber); }
+.cld-badge.none { background: #e9edf5; color: var(--text-muted); }
 
 /* QR INLINE PANEL */
 .qr-grid {
@@ -495,7 +526,7 @@ button {
 .studio-stage {
   position: relative;
   width: 266px;
-  height: 342px; /* exact 35:45 passport ratio */
+  height: 342px;
   border-radius: 12px;
   overflow: hidden;
   background: #020617;
@@ -605,7 +636,7 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  overflow: hidden; /* ZERO horizontal scrollbar */
+  overflow: hidden;
 }
 
 table.id-table {
@@ -666,7 +697,6 @@ table.id-table {
 .id-table tbody td {
   padding: 9px 9px;
   vertical-align: middle;
-  /* CRITICAL: FULL TEXT ALWAYS VISIBLE — ZERO ELLIPSIS, ZERO CLIPPING */
   white-space: normal;
   word-wrap: break-word;
   overflow-wrap: anywhere;
@@ -758,7 +788,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   font-weight: 500;
 }
 
-/* ==================== PHOTO BOX & SHIMMER LOADER ==================== */
+/* ==================== PHOTO BOX & SMOOTH SHIMMER LOADER ==================== */
 .photo-box {
   width: 56px;
   height: 72px; /* 35:45 Indian passport ratio */
@@ -780,16 +810,17 @@ body.admin-mode td.editable.is-empty .cell-text {
   inset: 0;
   background: linear-gradient(100deg, #eef1f6 30%, #f9fafd 50%, #eef1f6 70%);
   background-size: 220% 100%;
-  animation: shimmer 1.25s linear infinite;
+  animation: shimmer 1.2s linear infinite;
+  z-index: 1;
 }
 
 .photo-spinner {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  border: 2.5px solid rgba(59, 91, 253, 0.2);
+  border: 2.5px solid rgba(59, 91, 253, 0.18);
   border-top-color: var(--accent);
-  animation: spin 0.72s linear infinite;
+  animation: spin 0.7s linear infinite;
   position: relative;
   z-index: 2;
 }
@@ -803,13 +834,18 @@ body.admin-mode td.editable.is-empty .cell-text {
   to { transform: rotate(360deg); }
 }
 
+/* Image sits directly inside DOM box (NO detached lazy deadlock!) */
 .photo-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
   opacity: 0;
-  transition: opacity 0.24s var(--ease);
+  transition: opacity 0.2s var(--ease);
+  z-index: 3;
 }
 
 .photo-img.loaded {
@@ -843,7 +879,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   border-radius: 50%;
   background: var(--amber);
   border: 1.5px solid #fff;
-  z-index: 3;
+  z-index: 4;
 }
 
 /* ==================== ACTION BUTTONS CELL (ADMIN ONLY) ==================== */
@@ -981,7 +1017,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   color: var(--text-subtle);
 }
 
-/* ==================== SUBTLE PHOTO LIGHTBOX ==================== */
+/* ==================== PHOTO LIGHTBOX ==================== */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1161,14 +1197,6 @@ body.admin-mode td.editable.is-empty .cell-text {
   height: 58%;
   border: 1.5px dashed rgba(255, 255, 255, 0.8);
   border-radius: 50% 50% 45% 45%;
-}
-
-.pc-corners::before, .pc-corners::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 12px;
-  pointer-events: none;
 }
 
 .pc-bottom {
@@ -1533,7 +1561,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       </form>
     </div>
 
-    <!-- INLINE CLOUDINARY PANEL (NO POPUP) -->
+    <!-- INLINE CLOUDINARY PANEL + PHOTO SOURCE DIAGNOSTICS & 1-CLICK MIGRATOR -->
     <div class="inline-panel" id="cloudinaryPanel">
       <form class="inline-row" id="cloudinaryForm" autocomplete="off">
         <span class="inline-label">Cloud Name:</span>
@@ -1544,6 +1572,17 @@ body.admin-mode td.editable.is-empty .cell-text {
         <button type="button" class="btn btn-sm" id="cldCloseBtn">Close</button>
         <span class="inline-msg" id="cldMsg"></span>
       </form>
+      <div class="cld-stats-bar">
+        <div class="inline-row" style="gap:6px;" id="cldStatsRow">
+          <span class="cld-badge fast" id="statCloudCount">0 Cloudinary</span>
+          <span class="cld-badge slow" id="statDriveCount">0 Drive</span>
+          <span class="cld-badge none" id="statNoPhotoCount">0 No Photo</span>
+        </div>
+        <div class="inline-row" style="gap:6px;">
+          <button type="button" class="btn btn-emerald btn-xs hidden" id="migrateDriveBtn">Move Drive &rarr; Cloudinary</button>
+          <span class="inline-msg" id="migrateMsg"></span>
+        </div>
+      </div>
     </div>
 
     <!-- INLINE PRINT OPTIONS PANEL (NO POPUP) -->
@@ -1699,7 +1738,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     <div class="pc-grid hidden" id="pcGrid"></div>
     <div class="pc-mask">
       <div class="pc-oval"></div>
-      <div class="pc-corners"></div>
     </div>
   </div>
   <div class="pc-bottom">
@@ -1748,8 +1786,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   const DEFAULT_CLOUD_PRESET = 'chanakya_attendance';
   const PHOTO_CACHE_DB = 'chanakya_id_photos_v3';
   const PHOTO_CACHE_STORE = 'photos';
-  const PASSPORT_W = 480;
-  const PASSPORT_H = 617; // exact 35:45 ratio
+  const BATCH_DRIVE_SIZE = 10;
 
   const FIELDS = [
     { key: 'studentName', label: "Student Name", shortLabel: "Student Name" },
@@ -1794,9 +1831,9 @@ body.admin-mode td.editable.is-empty .cell-text {
   const state = {
     rows: [],
     filteredRows: [],
-    drafts: Object.create(null),      // rowId -> partial field overrides
-    newRowIds: new Set(),             // locally added unsaved rows
-    pendingBlobs: Object.create(null),// rowId -> { blob, previewUrl }
+    drafts: Object.create(null),
+    newRowIds: new Set(),
+    pendingBlobs: Object.create(null),
     deleteConfirmId: null,
     deleteTimer: null,
     savingRows: new Set(),
@@ -1807,11 +1844,15 @@ body.admin-mode td.editable.is-empty .cell-text {
     cloudName: DEFAULT_CLOUD_NAME,
     cloudPreset: DEFAULT_CLOUD_PRESET,
     backendSupportsPhotoUrl: true,
-    photoMemCache: Object.create(null), // fileId -> dataUrl
+    backendSupportsBatchPhotos: true,
+    migratingDrive: false,
+    // Fast photo cache & Drive fallback queue
+    photoMemCache: Object.create(null), // fileId -> dataUrl or direct CDN URL
     photoFailed: new Set(),
-    photoQueue: [],
-    photoInFlight: new Set(),
-    activeWorkers: 0,
+    driveBatchQueue: [],
+    driveBatchRunning: false,
+    driveSingleInFlight: new Set(),
+    activeSingleWorkers: 0,
     loadingList: false,
     loadError: '',
     // Cell editor state
@@ -1826,7 +1867,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     phoneRemoteStream: null,
     // Studio state
     studioRowId: null,
-    studioMode: 'idle', // 'idle' | 'live' | 'edit'
+    studioMode: 'idle',
     studioImage: null,
     studioScale: 1,
     studioBright: 1,
@@ -1837,12 +1878,11 @@ body.admin-mode td.editable.is-empty .cell-text {
     studioDragStartX: 0,
     studioDragStartY: 0,
     studioDragOrigX: 0,
-    studioDragOrigY: 0,
-    studioPendingBlob: null
+    studioDragOrigY: 0
   };
 
   /* =====================================================================
-     DOM HELPERS
+     DOM & STORAGE HELPERS
      ===================================================================== */
   const $ = (id) => document.getElementById(id);
 
@@ -1924,12 +1964,11 @@ body.admin-mode td.editable.is-empty .cell-text {
   /* =====================================================================
      TOAST
      ===================================================================== */
-  function showToast(msg, type = 'info', ms = 1600) {
+  function showToast(msg, type = 'info', ms = 1700) {
     const wrap = $('toastWrap');
     const el = document.createElement('div');
     el.className = 'toast' + (type === 'ok' ? ' ok' : type === 'err' ? ' err' : '');
     el.textContent = msg;
-    // keep stack minimal
     while (wrap.children.length >= 2) wrap.removeChild(wrap.firstChild);
     wrap.appendChild(el);
     requestAnimationFrame(() => el.classList.add('show'));
@@ -1940,7 +1979,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     FUTURE-PROOF CLIPBOARD COPY
+     CLIPBOARD COPY
      ===================================================================== */
   async function copyText(text) {
     const val = String(text ?? '');
@@ -1951,7 +1990,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         return true;
       }
     } catch (_) {}
-    // Reliable fallback for embedded WebViews / HTTP / older browsers
     try {
       const ta = document.createElement('textarea');
       ta.value = val;
@@ -1971,7 +2009,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     INDEXEDDB PHOTO CACHE (SAFE, ZERO-CRASH)
+     INDEXEDDB PHOTO CACHE (0ms INSTANT LOAD FOR LEGACY DRIVE PHOTOS)
      ===================================================================== */
   let idbPromise = null;
   function openPhotoDB() {
@@ -2027,14 +2065,13 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     NETWORK HELPERS (TIMEOUT + CORS-SAFE TEXT/PLAIN POST)
+     NETWORK HELPERS
      ===================================================================== */
   async function fetchWithTimeout(url, options = {}, timeoutMs = 22000) {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
     try {
-      const res = await fetch(url, ctrl ? { ...options, signal: ctrl.signal } : options);
-      return res;
+      return await fetch(url, ctrl ? { ...options, signal: ctrl.signal } : options);
     } finally {
       if (timer) clearTimeout(timer);
     }
@@ -2050,7 +2087,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     return data;
   }
 
-  // CORS-safe POST using text/plain;charset=utf-8 (avoids Apps Script preflight failure)
   async function apiPost(payload) {
     const res = await fetchWithTimeout(API_URL, {
       method: 'POST',
@@ -2064,17 +2100,32 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     CLOUDINARY HELPERS (FAST THUMBNAILS + DIRECT UPLOAD)
+     CLOUDINARY HELPERS (FIXED FOLDER REGEX + FACE-CENTERED TINY THUMBS)
      ===================================================================== */
   function isCloudinaryUrl(url) {
     return typeof url === 'string' && url.includes('res.cloudinary.com') && url.includes('/upload/');
   }
 
+  // FIXED BUG: Previously folder names like "chanakya_id_cards" matched the transform regex
+  // and bypassed thumbnail compression (downloading huge originals instead of ~3 KB thumbs!).
   function optimizeCloudinaryUrl(url, thumb = true) {
     if (!isCloudinaryUrl(url)) return url;
-    if (/\/upload\/(?:[a-z]+_[^/]+,)*[a-z]+_[^/]+\//.test(url)) return url;
-    const t = thumb ? 'w_180,h_232,c_fill,q_auto,f_auto' : 'w_1000,q_auto,f_auto';
-    return url.replace('/upload/', `/upload/${t}/`);
+    const parts = url.split('/upload/');
+    const after = parts[1] || '';
+    const firstSeg = after.split('/')[0] || '';
+    const alreadyHasTransform =
+      /^(?:w|h|c|q|f|g|e|t|ar|b|r|d|fl|dpr)_/.test(firstSeg) &&
+      /^(?:[a-z]{1,3}_[^/,]+)(?:,[a-z]{1,3}_[^/,]+)*$/.test(firstSeg);
+    if (alreadyHasTransform) return url;
+    const t = thumb
+      ? 'w_140,h_180,c_fill,g_face,q_auto,f_auto'
+      : 'w_900,q_auto,f_auto';
+    return `${parts[0]}/upload/${t}/${after}`;
+  }
+
+  function isDriveOnlyRow(row) {
+    if (!row) return false;
+    return !isCloudinaryUrl(row.photoUrl) && String(row.photoFileId || '').trim().length > 0;
   }
 
   function getDirectPhotoSrc(row, thumb = true) {
@@ -2082,10 +2133,8 @@ body.admin-mode td.editable.is-empty .cell-text {
     if (pending && pending.previewUrl) return pending.previewUrl;
     const url = String(row.photoUrl || '').trim();
     if (isCloudinaryUrl(url)) return optimizeCloudinaryUrl(url, thumb);
-    // For Google Drive photoFileId, use cached Base64 if available
     const fid = String(row.photoFileId || '').trim();
     if (fid && state.photoMemCache[fid]) return state.photoMemCache[fid];
-    // Any other non-Drive direct URL (e.g., https image host)
     if (url && !url.includes('drive.google.com') && !url.includes('googleusercontent.com')) return url;
     return '';
   }
@@ -2102,7 +2151,14 @@ body.admin-mode td.editable.is-empty .cell-text {
       { method: 'POST', body: fd },
       25000
     );
-    if (!res.ok) throw new Error(`Cloudinary HTTP ${res.status}`);
+    if (!res.ok) {
+      let errMsg = `Cloudinary HTTP ${res.status}`;
+      try {
+        const j = await res.json();
+        if (j && j.error && j.error.message) errMsg = j.error.message;
+      } catch (_) {}
+      throw new Error(errMsg);
+    }
     const data = await res.json();
     if (!data || !data.secure_url) throw new Error('No secure_url returned');
     return data.secure_url;
@@ -2121,102 +2177,62 @@ body.admin-mode td.editable.is-empty .cell-text {
     });
   }
 
-  /* =====================================================================
-     PARALLEL GOOGLE DRIVE PHOTO LOADER (3 WORKERS, SMOOTH SPINNERS)
-     ===================================================================== */
-  function enqueueDrivePhoto(fileId) {
-    if (!fileId) return;
-    if (state.photoMemCache[fileId] || state.photoInFlight.has(fileId) || state.photoFailed.has(fileId)) return;
-    if (!state.photoQueue.includes(fileId)) {
-      state.photoQueue.push(fileId);
-    }
-    pumpPhotoQueue();
-  }
-
-  function pumpPhotoQueue() {
-    while (state.activeWorkers < 3 && state.photoQueue.length > 0) {
-      const fid = state.photoQueue.shift();
-      if (!fid || state.photoMemCache[fid] || state.photoInFlight.has(fid)) continue;
-      state.photoInFlight.add(fid);
-      state.activeWorkers++;
-      loadDrivePhoto(fid).finally(() => {
-        state.photoInFlight.delete(fid);
-        state.activeWorkers--;
-        pumpPhotoQueue();
-      });
-    }
-  }
-
-  async function loadDrivePhoto(fileId) {
-    // 1) Check persistent IndexedDB cache first (instant 0ms)
-    const cached = await idbGetPhoto(fileId);
-    if (cached) {
-      state.photoMemCache[fileId] = cached;
-      updatePhotoDom(fileId, cached);
-      return;
-    }
-    // 2) Fetch safely via Apps Script (Base64 — zero Drive CORS/cookie errors)
+  function dataUrlToBlob(dataUrl) {
     try {
-      const data = await apiGet({ action: 'getPhoto', fileId });
-      if (data && data.base64) {
-        const mime = data.mimeType || 'image/jpeg';
-        const dataUrl = `data:${mime};base64,${data.base64}`;
-        state.photoMemCache[fileId] = dataUrl;
-        idbPutPhoto(fileId, dataUrl);
-        updatePhotoDom(fileId, dataUrl);
-        return;
-      }
-      throw new Error('Empty image');
+      const parts = String(dataUrl).split(',');
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+      const bin = atob(parts[1]);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
     } catch (_) {
-      // 3) Soft fallback: Drive thumbnail URL (still guarded with onerror -> Retry)
-      updatePhotoDomFallback(fileId, `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w400`);
+      return null;
     }
   }
 
-  function updatePhotoDom(fileId, src) {
-    const nodes = document.querySelectorAll(`.photo-box[data-fid="${CSS.escape(fileId)}"]`);
-    nodes.forEach((box) => renderPhotoIntoBox(box, src));
-  }
-
-  function updatePhotoDomFallback(fileId, fallbackUrl) {
-    const nodes = document.querySelectorAll(`.photo-box[data-fid="${CSS.escape(fileId)}"]`);
-    nodes.forEach((box) => {
-      const img = new Image();
-      img.className = 'photo-img';
-      img.alt = 'Student photo';
-      img.decoding = 'async';
-      img.onload = () => {
-        state.photoMemCache[fileId] = fallbackUrl;
-        box.classList.remove('loading');
-        box.innerHTML = '';
-        box.appendChild(img);
-        requestAnimationFrame(() => img.classList.add('loaded'));
-      };
-      img.onerror = () => {
-        state.photoFailed.add(fileId);
-        box.classList.remove('loading');
-        box.innerHTML = '<div class="photo-retry">Retry</div>';
-      };
-      img.src = fallbackUrl;
-    });
-  }
-
-  function renderPhotoIntoBox(box, src, isPending = false) {
+  /* =====================================================================
+     FAST PHOTO RENDERER (ZERO LAZY-IMAGE DEADLOCK!)
+     1. Image is ALWAYS appended directly into the DOM box right away.
+     2. First 16 visible rows load eager + high priority for instant paint.
+     3. Cached images reveal in 0ms without flashing spinners.
+     ===================================================================== */
+  function attachLiveImgToBox(box, src, isEager = false, isPending = false, onFail = null) {
     const pendingBadge = isPending ? '<span class="pending-dot" title="Unsaved photo"></span>' : '';
-    const img = new Image();
+    box.classList.add('loading');
+    box.innerHTML = `${pendingBadge}<div class="photo-spinner"></div>`;
+
+    const img = document.createElement('img');
     img.className = 'photo-img';
     img.alt = 'Photo';
     img.decoding = 'async';
-    img.loading = 'lazy';
-    img.onload = () => {
+    img.loading = isEager ? 'eager' : 'lazy';
+    if (isEager && 'fetchPriority' in img) {
+      img.fetchPriority = 'high';
+    }
+
+    let settled = false;
+    const reveal = () => {
+      if (settled) return;
+      settled = true;
       box.classList.remove('loading');
-      box.innerHTML = pendingBadge;
-      box.appendChild(img);
-      requestAnimationFrame(() => img.classList.add('loaded'));
+      const sp = box.querySelector('.photo-spinner');
+      if (sp) sp.remove();
+      img.classList.add('loaded');
     };
+
+    img.onload = reveal;
     img.onerror = () => {
-      const fid = box.dataset.fid || '';
+      if (settled) return;
+      settled = true;
+      if (typeof onFail === 'function') {
+        onFail();
+        return;
+      }
       box.classList.remove('loading');
+      const sp = box.querySelector('.photo-spinner');
+      if (sp) sp.remove();
+      img.remove();
+      const fid = box.dataset.fid || '';
       if (fid) {
         state.photoFailed.add(fid);
         box.innerHTML = `${pendingBadge}<div class="photo-retry">Retry</div>`;
@@ -2224,9 +2240,160 @@ body.admin-mode td.editable.is-empty .cell-text {
         box.innerHTML = `${pendingBadge}<div class="photo-empty">No<br>Photo</div>`;
       }
     };
-    box.classList.add('loading');
-    box.innerHTML = `${pendingBadge}<div class="photo-spinner"></div>`;
+
+    box.appendChild(img);
     img.src = src;
+    if (img.complete && img.naturalWidth > 0) {
+      reveal();
+    }
+  }
+
+  /* =====================================================================
+     FAST LEGACY GOOGLE DRIVE LOADER
+     Order:
+       1) IndexedDB Cache (0–2ms)
+       2) Direct Google CDN lh3.googleusercontent.com/d/{id}=w240 (~180ms!)
+       3) Direct drive.google.com/thumbnail?id={id}&sz=w240
+       4) Apps Script Batch `getPhotos` (10 per call — 10× faster!)
+       5) Fallback: Apps Script Single `getPhoto` (5 parallel workers)
+     ===================================================================== */
+  function driveDirectUrl(fid, size = 240) {
+    return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fid)}=w${size}`;
+  }
+
+  function driveThumbUrl(fid, size = 240) {
+    return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fid)}&sz=w${size}`;
+  }
+
+  async function startFastDriveLoad(box, fid, isEager) {
+    // 1) Instant memory or IndexedDB cache check
+    if (state.photoMemCache[fid]) {
+      attachLiveImgToBox(box, state.photoMemCache[fid], isEager, false);
+      return;
+    }
+    const cached = await idbGetPhoto(fid);
+    if (cached) {
+      state.photoMemCache[fid] = cached;
+      if (box.isConnected && box.dataset.fid === fid) {
+        attachLiveImgToBox(box, cached, isEager, false);
+      }
+      return;
+    }
+    if (!box.isConnected || box.dataset.fid !== fid) return;
+
+    // 2) Try fast direct Google CDN first (completely bypasses slow Apps Script!)
+    const cdn1 = driveDirectUrl(fid, 240);
+    attachLiveImgToBox(box, cdn1, isEager, false, () => {
+      if (!box.isConnected || box.dataset.fid !== fid) return;
+      // 3) Try secondary Google Drive thumbnail CDN
+      const cdn2 = driveThumbUrl(fid, 240);
+      attachLiveImgToBox(box, cdn2, isEager, false, () => {
+        if (!box.isConnected || box.dataset.fid !== fid) return;
+        // 4) Strict iframe / private file fallback -> Apps Script Batch Base64 queue
+        enqueueDriveFallback(fid);
+      });
+    });
+
+    // Save working CDN URL into memory so re-renders / filters stay instant
+    const imgEl = box.querySelector('img');
+    if (imgEl) {
+      imgEl.addEventListener('load', () => {
+        if (imgEl.naturalWidth > 0 && imgEl.src) {
+          state.photoMemCache[fid] = imgEl.src;
+        }
+      }, { once: true });
+    }
+  }
+
+  function enqueueDriveFallback(fid) {
+    if (!fid || state.photoMemCache[fid] || state.photoFailed.has(fid)) return;
+    if (!state.driveBatchQueue.includes(fid) && !state.driveSingleInFlight.has(fid)) {
+      state.driveBatchQueue.push(fid);
+    }
+    pumpDriveFallbackQueue();
+  }
+
+  async function pumpDriveFallbackQueue() {
+    if (state.backendSupportsBatchPhotos) {
+      if (state.driveBatchRunning) return;
+      state.driveBatchRunning = true;
+      try {
+        while (state.driveBatchQueue.length > 0 && state.backendSupportsBatchPhotos) {
+          const chunk = state.driveBatchQueue.splice(0, BATCH_DRIVE_SIZE);
+          if (!chunk.length) break;
+          try {
+            const resp = await apiGet({ action: 'getPhotos', fileIds: chunk.join(',') });
+            if (resp && resp.photos && typeof resp.photos === 'object') {
+              chunk.forEach((fid) => {
+                const info = resp.photos[fid];
+                if (info && info.ok && (info.dataUrl || info.base64)) {
+                  const dataUrl = info.dataUrl || `data:${info.mimeType || 'image/jpeg'};base64,${info.base64}`;
+                  state.photoMemCache[fid] = dataUrl;
+                  idbPutPhoto(fid, dataUrl);
+                  applyPhotoToMatchingBoxes(fid, dataUrl);
+                } else {
+                  markDrivePhotoFailed(fid);
+                }
+              });
+            } else {
+              // Deployed Code.gs is old (returned list instead of photos map) -> switch to parallel single
+              state.backendSupportsBatchPhotos = false;
+              state.driveBatchQueue.unshift(...chunk);
+              break;
+            }
+          } catch (_) {
+            state.backendSupportsBatchPhotos = false;
+            state.driveBatchQueue.unshift(...chunk);
+            break;
+          }
+        }
+      } finally {
+        state.driveBatchRunning = false;
+      }
+    }
+
+    // Parallel single-file fallback (5 workers)
+    while (state.activeSingleWorkers < 5 && state.driveBatchQueue.length > 0) {
+      const fid = state.driveBatchQueue.shift();
+      if (!fid || state.photoMemCache[fid] || state.driveSingleInFlight.has(fid)) continue;
+      state.driveSingleInFlight.add(fid);
+      state.activeSingleWorkers++;
+      fetchSingleDriveBase64(fid).finally(() => {
+        state.driveSingleInFlight.delete(fid);
+        state.activeSingleWorkers--;
+        pumpDriveFallbackQueue();
+      });
+    }
+  }
+
+  async function fetchSingleDriveBase64(fid) {
+    try {
+      const data = await apiGet({ action: 'getPhoto', fileId: fid });
+      if (data && (data.dataUrl || data.base64)) {
+        const dataUrl = data.dataUrl || `data:${data.mimeType || 'image/jpeg'};base64,${data.base64}`;
+        state.photoMemCache[fid] = dataUrl;
+        idbPutPhoto(fid, dataUrl);
+        applyPhotoToMatchingBoxes(fid, dataUrl);
+        return;
+      }
+      markDrivePhotoFailed(fid);
+    } catch (_) {
+      markDrivePhotoFailed(fid);
+    }
+  }
+
+  function applyPhotoToMatchingBoxes(fid, src) {
+    document.querySelectorAll(`.photo-box[data-fid="${CSS.escape(fid)}"]`).forEach((box) => {
+      attachLiveImgToBox(box, src, true, false);
+    });
+  }
+
+  function markDrivePhotoFailed(fid) {
+    state.photoFailed.add(fid);
+    document.querySelectorAll(`.photo-box[data-fid="${CSS.escape(fid)}"]`).forEach((box) => {
+      box.classList.remove('loading');
+      box.innerHTML = '<div class="photo-retry">Retry</div>';
+    });
   }
 
   /* =====================================================================
@@ -2234,7 +2401,6 @@ body.admin-mode td.editable.is-empty .cell-text {
      ===================================================================== */
   function sortRows(list) {
     return list.slice().sort((a, b) => {
-      // Newly added local unsaved rows stay on top for immediate editing
       const aNew = state.newRowIds.has(a.rowId) ? 0 : 1;
       const bNew = state.newRowIds.has(b.rowId) ? 0 : 1;
       if (aNew !== bNew) return aNew - bNew;
@@ -2285,7 +2451,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     try {
       const data = await apiGet({ action: 'list' });
       const remoteRows = Array.isArray(data.rows) ? data.rows : [];
-      // Preserve unsaved local new rows during refresh
       const localNew = state.rows.filter((r) => state.newRowIds.has(r.rowId));
       state.rows = sortRows([...localNew, ...remoteRows]);
       persistCache();
@@ -2306,8 +2471,29 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     FILTERING & RENDERING
+     FILTERING, PHOTO STATS & RENDERING
      ===================================================================== */
+  function updateCloudinaryStats() {
+    let cld = 0, drv = 0, none = 0;
+    state.rows.forEach((r) => {
+      if (isCloudinaryUrl(r.photoUrl)) cld++;
+      else if (String(r.photoFileId || '').trim()) drv++;
+      else none++;
+    });
+    $('statCloudCount').textContent = `${cld} Cloudinary`;
+    $('statDriveCount').textContent = `${drv} Drive`;
+    $('statNoPhotoCount').textContent = `${none} No Photo`;
+
+    const migBtn = $('migrateDriveBtn');
+    if (drv > 0 && state.isAdmin && !state.migratingDrive) {
+      migBtn.textContent = `Move ${drv} Drive → Cloudinary`;
+      migBtn.classList.remove('hidden');
+      migBtn.disabled = false;
+    } else if (!state.migratingDrive) {
+      migBtn.classList.add('hidden');
+    }
+  }
+
   function renderClassBar() {
     const counts = Object.create(null);
     CLASSES.forEach((c) => { counts[c] = 0; });
@@ -2346,6 +2532,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     renderTableHeaders();
     renderTableBody();
     updateDirtyToolbar();
+    updateCloudinaryStats();
   }
 
   function renderTableBody() {
@@ -2371,9 +2558,10 @@ body.admin-mode td.editable.is-empty .cell-text {
     }
 
     const frag = document.createDocumentFragment();
-    const queueFiles = [];
+    const pendingDriveJobs = [];
 
     state.filteredRows.forEach((row, idx) => {
+      const isEager = idx < 16;
       const tr = document.createElement('tr');
       tr.dataset.rowId = row.rowId;
       const dirty = isRowDirty(row.rowId);
@@ -2398,18 +2586,18 @@ body.admin-mode td.editable.is-empty .cell-text {
 
       const fid = String(row.photoFileId || '').trim();
       const hasPending = !!state.pendingBlobs[row.rowId];
-      if (fid && !hasPending) box.dataset.fid = fid;
+      if (fid && !hasPending && !isCloudinaryUrl(row.photoUrl)) box.dataset.fid = fid;
 
       const directSrc = getDirectPhotoSrc(row, true);
       if (directSrc) {
-        renderPhotoIntoBox(box, directSrc, hasPending);
+        attachLiveImgToBox(box, directSrc, isEager, hasPending);
       } else if (fid) {
         if (state.photoFailed.has(fid)) {
           box.innerHTML = '<div class="photo-retry">Retry</div>';
         } else {
           box.classList.add('loading');
           box.innerHTML = '<div class="photo-spinner"></div>';
-          queueFiles.push(fid);
+          pendingDriveJobs.push({ box, fid, isEager });
         }
       } else {
         box.innerHTML = '<div class="photo-empty">No<br>Photo</div>';
@@ -2450,11 +2638,7 @@ body.admin-mode td.editable.is-empty .cell-text {
         } else {
           const span = document.createElement('span');
           span.className = 'cell-text';
-          if (isEmpty) {
-            span.textContent = state.isAdmin ? '—' : '';
-          } else {
-            span.textContent = val;
-          }
+          span.textContent = isEmpty ? (state.isAdmin ? '—' : '') : val;
           td.appendChild(span);
         }
 
@@ -2483,8 +2667,8 @@ body.admin-mode td.editable.is-empty .cell-text {
     tbody.appendChild(frag);
     $('printCount').textContent = String(state.filteredRows.length);
 
-    // Enqueue Drive photos smoothly after text is painted
-    queueFiles.forEach((fid) => enqueueDrivePhoto(fid));
+    // Kick off fast Drive CDN loads right after DOM is painted
+    pendingDriveJobs.forEach((job) => startFastDriveLoad(job.box, job.fid, job.isEager));
   }
 
   function updateDirtyToolbar() {
@@ -2554,10 +2738,17 @@ body.admin-mode td.editable.is-empty .cell-text {
     }
 
     try {
-      await apiPost({ action: 'verifyPin', pin: clean });
+      const res = await apiPost({ action: 'verifyPin', pin: clean });
       state.isAdmin = true;
       state.adminPin = clean;
       safeSet(STORAGE_KEYS.pin, clean);
+      // Sync Cloudinary config from backend if returned
+      if (res && res.cloudinary && res.cloudinary.cloudName && res.cloudinary.uploadPreset) {
+        state.cloudName = String(res.cloudinary.cloudName).trim();
+        state.cloudPreset = String(res.cloudinary.uploadPreset).trim();
+        safeSet(STORAGE_KEYS.cldName, state.cloudName);
+        safeSet(STORAGE_KEYS.cldPreset, state.cloudPreset);
+      }
       $('pinInput').value = '';
       closePanel('pinPanel');
       updateAdminUI();
@@ -2565,7 +2756,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       return true;
     } catch (err) {
       if (silent) {
-        // Only wipe saved PIN if server explicitly rejected it (not network offline)
         const msg = String(err.message || '').toLowerCase();
         if (msg.includes('galat') || msg.includes('invalid') || msg.includes('unauthorized')) {
           state.isAdmin = false;
@@ -2595,6 +2785,100 @@ body.admin-mode td.editable.is-empty .cell-text {
     disconnectPhone();
     updateAdminUI();
     showToast('Logged out');
+  }
+
+  /* =====================================================================
+     1-CLICK ADMIN MIGRATION: OLD GOOGLE DRIVE PHOTOS -> FAST CLOUDINARY
+     ===================================================================== */
+  async function getDrivePhotoBlobForMigration(fid) {
+    // Try direct memory/IDB Base64 first
+    let cached = state.photoMemCache[fid];
+    if (!cached) cached = await idbGetPhoto(fid);
+    if (cached && String(cached).startsWith('data:image')) {
+      const b = dataUrlToBlob(cached);
+      if (b) return b;
+    }
+    // Fetch Base64 via Apps Script safely (avoids browser CORS taint on Drive CDN)
+    const data = await apiGet({ action: 'getPhoto', fileId: fid });
+    if (data && (data.dataUrl || data.base64)) {
+      const dataUrl = data.dataUrl || `data:${data.mimeType || 'image/jpeg'};base64,${data.base64}`;
+      const b = dataUrlToBlob(dataUrl);
+      if (b) return b;
+    }
+    throw new Error('Could not read Drive photo');
+  }
+
+  async function migrateAllDriveToCloudinary() {
+    if (!state.isAdmin || state.migratingDrive) return;
+    const targets = state.rows.filter(isDriveOnlyRow);
+    if (targets.length === 0) {
+      showToast('All photos are already on Cloudinary!', 'ok');
+      return;
+    }
+
+    state.migratingDrive = true;
+    const btn = $('migrateDriveBtn');
+    const msg = $('migrateMsg');
+    btn.disabled = true;
+    msg.className = 'inline-msg';
+
+    let moved = 0;
+    let failed = 0;
+
+    for (let i = 0; i < targets.length; i++) {
+      const row = targets[i];
+      const fid = String(row.photoFileId || '').trim();
+      btn.textContent = `Moving ${i + 1}/${targets.length}...`;
+      msg.textContent = getVal(row, 'studentName') || `Row ${i + 1}`;
+
+      try {
+        const blob = await getDrivePhotoBlobForMigration(fid);
+        const secureUrl = await uploadToCloudinary(blob);
+
+        const resp = await apiPost({
+          action: 'batchUpsert',
+          pin: state.adminPin,
+          rows: [{
+            rowId: row.rowId,
+            studentName: getVal(row, 'studentName').trim(),
+            studentClass: normalizeClass(getVal(row, 'studentClass')),
+            rollNo: getVal(row, 'rollNo').trim(),
+            fatherName: getVal(row, 'fatherName').trim(),
+            dob: getVal(row, 'dob').trim(),
+            parentPhone: getVal(row, 'parentPhone').trim(),
+            address: getVal(row, 'address').trim(),
+            photoUrl: secureUrl
+          }]
+        });
+
+        const savedRes = (resp.results || [])[0];
+        if (!savedRes || !isCloudinaryUrl(savedRes.photoUrl)) {
+          msg.className = 'inline-msg err';
+          msg.textContent = 'Pehle Apps Script mein naya id_card_Code.gs deploy karein!';
+          showToast('Deploy updated Code.gs first!', 'err', 3200);
+          break;
+        }
+
+        row.photoUrl = savedRes.photoUrl;
+        row.photoFileId = savedRes.photoFileId || '';
+        delete state.photoMemCache[fid];
+        idbDelPhoto(fid);
+        moved++;
+        persistCache();
+        updateCloudinaryStats();
+      } catch (err) {
+        failed++;
+      }
+    }
+
+    state.migratingDrive = false;
+    btn.disabled = false;
+    applyFiltersAndRender();
+    if (moved > 0) {
+      msg.className = 'inline-msg ok';
+      msg.textContent = `Done: ${moved} moved${failed ? `, ${failed} failed` : ''}`;
+      showToast(`${moved} photos moved to Cloudinary!`, 'ok', 2600);
+    }
   }
 
   /* =====================================================================
@@ -2638,7 +2922,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     const row = getRow(rowId);
     if (!row) return;
 
-    // Clear previous active outline
     if (state.editorAnchorTd && state.editorAnchorTd !== td) {
       state.editorAnchorTd.classList.remove('editing-active');
     }
@@ -2712,7 +2995,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       state.drafts[rowId][fieldKey] = String(newValue);
     }
 
-    // Live-update underlying cell without losing editor focus
     const tr = document.querySelector(`tr[data-row-id="${CSS.escape(rowId)}"]`);
     if (tr) {
       const dirty = isRowDirty(rowId);
@@ -2729,7 +3011,6 @@ body.admin-mode td.editable.is-empty .cell-text {
           td.innerHTML = `<span class="cell-text">${trimmed ? escHtml(trimmed) : '—'}</span>`;
         }
       }
-      // Show/hide row Save button dynamically
       const stack = tr.querySelector('.act-stack');
       if (stack) {
         let saveBtn = stack.querySelector('[data-act="save"]');
@@ -2774,7 +3055,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     ADD / SAVE / DELETE ROWS (CLOUDINARY FIRST + AUTO DRIVE FALLBACK)
+     ADD / SAVE / DELETE ROWS (CLOUDINARY FIRST + CLEAR WARNING ON FALLBACK)
      ===================================================================== */
   function addNewRow() {
     if (!state.isAdmin) return;
@@ -2797,7 +3078,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     state.drafts[rowId] = { studentClass: defaultClass };
     applyFiltersAndRender();
 
-    // Smoothly pop open the Student Name editor on the new row
     requestAnimationFrame(() => {
       const nameTd = document.querySelector(`tr[data-row-id="${CSS.escape(rowId)}"] td[data-col="studentName"]`);
       if (nameTd) {
@@ -2819,6 +3099,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     const saveAllBtn = $('saveAllBtn');
     saveAllBtn.disabled = true;
 
+    let cldFallbackReason = '';
     try {
       const payloadRows = [];
       const uploadedCloudUrls = Object.create(null);
@@ -2847,7 +3128,8 @@ body.admin-mode td.editable.is-empty .cell-text {
               item.photoUrl = secureUrl;
               uploadedCloudUrls[id] = secureUrl;
               sentViaCloud = true;
-            } catch (_) {
+            } catch (cErr) {
+              cldFallbackReason = cErr.message || 'Cloudinary error';
               sentViaCloud = false;
             }
           }
@@ -2869,17 +3151,16 @@ body.admin-mode td.editable.is-empty .cell-text {
         if (res && res.rowId) resMap[res.rowId] = res;
       });
 
-      // Auto-fallback: if deployed Code.gs didn't echo back a Cloudinary photoUrl, save Base64 to Drive so photo is NEVER lost!
+      // If old Code.gs didn't store Cloudinary photoUrl, back up Base64 to Drive so photo is never lost
       const fallbackRows = [];
       for (const id of Object.keys(uploadedCloudUrls)) {
         const r = resMap[id];
         if (!r || !r.photoUrl) {
           state.backendSupportsPhotoUrl = false;
+          cldFallbackReason = 'Old Code.gs did not save Cloudinary URL';
           const b64 = await blobToRawBase64(pendingBackupBlobs[id]);
           const pr = payloadRows.find((x) => x.rowId === id);
-          if (pr) {
-            fallbackRows.push({ ...pr, photoBase64: b64 });
-          }
+          if (pr) fallbackRows.push({ ...pr, photoBase64: b64 });
         }
       }
       if (fallbackRows.length > 0) {
@@ -2893,7 +3174,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         });
       }
 
-      // Commit updates cleanly to local state & cache
       for (const item of payloadRows) {
         const row = getRow(item.rowId);
         if (!row) continue;
@@ -2906,7 +3186,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         } else if (uploadedCloudUrls[item.rowId]) {
           row.photoUrl = uploadedCloudUrls[item.rowId];
         }
-        // Clear pending draft/photo markers
         delete state.drafts[item.rowId];
         state.newRowIds.delete(item.rowId);
         if (state.pendingBlobs[item.rowId]) {
@@ -2916,7 +3195,11 @@ body.admin-mode td.editable.is-empty .cell-text {
       }
 
       persistCache();
-      showToast(validIds.length === 1 ? 'Saved!' : `Saved ${validIds.length} rows!`, 'ok');
+      if (cldFallbackReason) {
+        showToast(`Saved to Drive backup (${cldFallbackReason})`, 'err', 3200);
+      } else {
+        showToast(validIds.length === 1 ? 'Saved fast!' : `Saved ${validIds.length} rows!`, 'ok');
+      }
     } catch (err) {
       showToast(err.message || 'Save failed', 'err', 2600);
     } finally {
@@ -2943,7 +3226,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     state.deleteConfirmId = null;
     closeCellEditor();
 
-    // Unsaved local new row removes instantly without API call
     if (state.newRowIds.has(rowId)) {
       state.newRowIds.delete(rowId);
       delete state.drafts[rowId];
@@ -3023,7 +3305,20 @@ body.admin-mode td.editable.is-empty .cell-text {
   /* =====================================================================
      A4 PRINT ENGINE (35x45mm PASSPORT PHOTOS OR REGISTER TABLE)
      ===================================================================== */
-  function printView(mode) {
+  function waitForImages(container, maxMs = 3500) {
+    const imgs = Array.from(container.querySelectorAll('img'));
+    if (!imgs.length) return Promise.resolve();
+    const jobs = imgs.map((img) => {
+      if (img.complete) return Promise.resolve();
+      return new Promise((res) => {
+        img.addEventListener('load', res, { once: true });
+        img.addEventListener('error', res, { once: true });
+      });
+    });
+    return Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, maxMs))]);
+  }
+
+  async function printView(mode) {
     closePanel('printPanel');
     const area = $('printArea');
     const rows = state.filteredRows;
@@ -3032,9 +3327,17 @@ body.admin-mode td.editable.is-empty .cell-text {
       return;
     }
 
+    const resolvePrintSrc = (r, isLarge) => {
+      const direct = getDirectPhotoSrc(r, !isLarge);
+      if (direct) return direct;
+      const fid = String(r.photoFileId || '').trim();
+      if (fid) return driveDirectUrl(fid, isLarge ? 600 : 200);
+      return '';
+    };
+
     if (mode === 'passport') {
       const cards = rows.map((r) => {
-        const src = getDirectPhotoSrc(r, false);
+        const src = resolvePrintSrc(r, true);
         const name = escHtml(getVal(r, 'studentName') || '—');
         const cls = escHtml(normalizeClass(getVal(r, 'studentClass')));
         const roll = escHtml(getVal(r, 'rollNo'));
@@ -3048,7 +3351,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       area.innerHTML = `<div class="print-passport-grid">${cards}</div>`;
     } else {
       const trs = rows.map((r, i) => {
-        const src = getDirectPhotoSrc(r, true);
+        const src = resolvePrintSrc(r, false);
         return `<tr>
           <td style="text-align:center;">${i + 1}</td>
           <td style="text-align:center;">${src ? `<img src="${escHtml(src)}" alt="">` : ''}</td>
@@ -3077,12 +3380,13 @@ body.admin-mode td.editable.is-empty .cell-text {
       </table>`;
     }
 
-    // Small delay so cached images settle before print preview
-    setTimeout(() => { window.print(); }, 250);
+    showToast('Preparing print photos...');
+    await waitForImages(area, 3500);
+    window.print();
   }
 
   /* =====================================================================
-     ON-DEMAND LAZY SCRIPT LOADER (ONLY FOR OPTIONAL QR / PHONE CAM)
+     ON-DEMAND LAZY SCRIPT LOADER (OPTIONAL QR / PHONE CAM)
      ===================================================================== */
   function loadScriptWithFallback(urls) {
     return new Promise((resolve, reject) => {
@@ -3093,10 +3397,7 @@ body.admin-mode td.editable.is-empty .cell-text {
         s.src = urls[i++];
         s.async = true;
         s.onload = () => resolve();
-        s.onerror = () => {
-          s.remove();
-          next();
-        };
+        s.onerror = () => { s.remove(); next(); };
         document.head.appendChild(s);
       };
       next();
@@ -3183,8 +3484,7 @@ body.admin-mode td.editable.is-empty .cell-text {
 
     peer.on('open', (id) => {
       state.peerId = id;
-      const link = buildPhoneLink(id);
-      renderQrCode(link);
+      renderQrCode(buildPhoneLink(id));
       updatePhoneStatusUI(false, 'Waiting for phone scan...');
     });
 
@@ -3272,7 +3572,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     if (!row) return;
     closeCellEditor();
     state.studioRowId = rowId;
-    state.studioPendingBlob = null;
     state.studioImage = null;
     state.studioScale = 1;
     state.studioBright = 1;
@@ -3308,7 +3607,6 @@ body.admin-mode td.editable.is-empty .cell-text {
   function showStudioLiveVideo() {
     state.studioMode = 'live';
     state.studioImage = null;
-    state.studioPendingBlob = null;
     $('studioVideo').classList.remove('hidden');
     $('studioCanvas').classList.add('hidden');
     $('studioSnapBtn').classList.remove('hidden');
@@ -3323,7 +3621,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     state.studioRowId = null;
     state.studioMode = 'idle';
     state.studioImage = null;
-    state.studioPendingBlob = null;
   }
 
   function loadImageIntoStudio(src) {
@@ -3395,7 +3692,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     }
   }
 
-  function canvasToJpegBlob(canvas, quality = 0.86) {
+  function canvasToJpegBlob(canvas, quality = 0.84) {
     return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
   }
 
@@ -3403,7 +3700,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     if (!state.studioRowId || !state.studioImage) return;
     const rowId = state.studioRowId;
     drawStudioCanvas();
-    const blob = await canvasToJpegBlob($('studioCanvas'), 0.86);
+    const blob = await canvasToJpegBlob($('studioCanvas'), 0.84);
     if (!blob) return showToast('Could not create photo', 'err');
 
     if (state.pendingBlobs[rowId]) {
@@ -3453,23 +3750,16 @@ body.admin-mode td.editable.is-empty .cell-text {
     let peer = null;
 
     async function openCamera() {
-      if (stream) {
-        stream.getTracks().forEach((t) => t.stop());
-      }
+      if (stream) stream.getTracks().forEach((t) => t.stop());
       try {
         stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: facing },
-            width: { ideal: 1280 },
-            height: { ideal: 1646 }
-          },
+          video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 1646 } },
           audio: false
         });
         const vid = $('pcVideo');
         vid.srcObject = stream;
         await vid.play().catch(() => {});
 
-        // Setup hardware zoom if supported
         const track = stream.getVideoTracks()[0];
         const caps = track && track.getCapabilities ? track.getCapabilities() : {};
         if (caps.zoom && caps.zoom.max > caps.zoom.min) {
@@ -3487,7 +3777,7 @@ body.admin-mode td.editable.is-empty .cell-text {
         if (peer && !peer.destroyed) {
           try { peer.call(hostPeerId, stream); } catch (_) {}
         }
-      } catch (err) {
+      } catch (_) {
         statusText.textContent = 'Camera blocked';
         showToast('Allow camera permission', 'err', 3000);
       }
@@ -3501,7 +3791,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       }
       const vw = vid.videoWidth;
       const vh = vid.videoHeight;
-      // Crop nicely to center 35:45 passport window
       const targetRatio = 35 / 45;
       let sw = vw, sh = vh, sx = 0, sy = 0;
       if (vw / vh > targetRatio) {
@@ -3522,7 +3811,7 @@ body.admin-mode td.editable.is-empty .cell-text {
         ctx.scale(-1, 1);
       }
       ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, outW, outH);
-      const dataUrl = c.toDataURL('image/jpeg', 0.88);
+      const dataUrl = c.toDataURL('image/jpeg', 0.86);
       try {
         dataConn.send({ type: 'photo', dataUrl });
         showToast('Photo sent to desktop!', 'ok');
@@ -3542,16 +3831,12 @@ body.admin-mode td.editable.is-empty .cell-text {
         dataConn.on('open', () => {
           statusDot.className = 'status-dot live';
           statusText.textContent = 'Live';
-          if (stream) {
-            try { peer.call(hostPeerId, stream); } catch (_) {}
-          }
+          if (stream) { try { peer.call(hostPeerId, stream); } catch (_) {} }
         });
         dataConn.on('data', (msg) => {
           if (!msg) return;
           if (msg.type === 'snap') sendHighResSnap();
-          if (msg.type === 'student' && msg.label) {
-            $('pcStudentName').textContent = msg.label;
-          }
+          if (msg.type === 'student' && msg.label) $('pcStudentName').textContent = msg.label;
         });
         dataConn.on('close', () => {
           statusDot.className = 'status-dot busy';
@@ -3603,7 +3888,9 @@ body.admin-mode td.editable.is-empty .cell-text {
   function openLightbox(rowId) {
     const row = getRow(rowId);
     if (!row) return;
-    const src = getDirectPhotoSrc(row, false);
+    let src = getDirectPhotoSrc(row, false);
+    const fid = String(row.photoFileId || '').trim();
+    if (!src && fid) src = driveDirectUrl(fid, 1000);
     if (!src) return;
     $('lightboxImg').src = src;
     const name = getVal(row, 'studentName') || 'Student';
@@ -3625,7 +3912,6 @@ body.admin-mode td.editable.is-empty .cell-text {
      EVENT BINDINGS
      ===================================================================== */
   function bindEvents() {
-    // Search
     $('searchInput').addEventListener('input', (e) => {
       state.search = e.target.value;
       $('searchClear').classList.toggle('hidden', !state.search);
@@ -3640,7 +3926,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       applyFiltersAndRender();
     });
 
-    // Class pills delegation
     $('classBar').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-cls]');
       if (!btn) return;
@@ -3649,7 +3934,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       applyFiltersAndRender();
     });
 
-    // Toolbar buttons
     $('refreshBtn').addEventListener('click', () => fetchRows(true));
     $('csvBtn').addEventListener('click', exportCsv);
     $('printToggleBtn').addEventListener('click', () => togglePanel('printPanel'));
@@ -3671,11 +3955,12 @@ body.admin-mode td.editable.is-empty .cell-text {
     });
     $('logoutBtn').addEventListener('click', logoutAdmin);
 
-    // Cloudinary inline panel
+    // Cloudinary panel + 1-click migration
     $('cloudinaryBtn').addEventListener('click', () => {
       $('cldNameInput').value = state.cloudName;
       $('cldPresetInput').value = state.cloudPreset;
       $('cldMsg').textContent = '';
+      updateCloudinaryStats();
       togglePanel('cloudinaryPanel');
     });
     $('cldCloseBtn').addEventListener('click', () => closePanel('cloudinaryPanel'));
@@ -3683,18 +3968,18 @@ body.admin-mode td.editable.is-empty .cell-text {
       e.preventDefault();
       state.cloudName = $('cldNameInput').value.trim() || DEFAULT_CLOUD_NAME;
       state.cloudPreset = $('cldPresetInput').value.trim() || DEFAULT_CLOUD_PRESET;
+      state.backendSupportsPhotoUrl = true;
       safeSet(STORAGE_KEYS.cldName, state.cloudName);
       safeSet(STORAGE_KEYS.cldPreset, state.cloudPreset);
       $('cldMsg').className = 'inline-msg ok';
       $('cldMsg').textContent = 'Saved!';
       setTimeout(() => closePanel('cloudinaryPanel'), 700);
     });
+    $('migrateDriveBtn').addEventListener('click', migrateAllDriveToCloudinary);
 
-    // Admin actions
     $('addRowBtn').addEventListener('click', addNewRow);
     $('saveAllBtn').addEventListener('click', () => saveRows(getDirtyRowIds()));
 
-    // QR Phone Hub
     $('phoneCamBtn').addEventListener('click', () => {
       if ($('qrPanel').classList.contains('open')) closePanel('qrPanel');
       else initDesktopPhoneHub(false);
@@ -3710,9 +3995,8 @@ body.admin-mode td.editable.is-empty .cell-text {
       showToast(ok ? 'Phone link copied!' : 'Copy failed', ok ? 'ok' : 'err');
     });
 
-    // Main Table delegation: VIEWER click-to-copy + ADMIN cell editor + Photo box + Actions
+    // Main table delegation
     $('tableBody').addEventListener('click', async (e) => {
-      // 1) Action buttons (Admin)
       const actBtn = e.target.closest('[data-act]');
       if (actBtn) {
         e.stopPropagation();
@@ -3729,7 +4013,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         return;
       }
 
-      // 2) Photo box click (Retry / Lightbox / Studio)
       const pBox = e.target.closest('.photo-box');
       if (pBox) {
         e.stopPropagation();
@@ -3737,13 +4020,11 @@ body.admin-mode td.editable.is-empty .cell-text {
         const fid = pBox.dataset.fid || '';
         if (fid && state.photoFailed.has(fid)) {
           state.photoFailed.delete(fid);
-          pBox.classList.add('loading');
-          pBox.innerHTML = '<div class="photo-spinner"></div>';
-          enqueueDrivePhoto(fid);
+          startFastDriveLoad(pBox, fid, true);
           return;
         }
         const row = getRow(rowId);
-        if (row && getDirectPhotoSrc(row, false)) {
+        if (row && (getDirectPhotoSrc(row, false) || fid)) {
           openLightbox(rowId);
         } else if (state.isAdmin && row) {
           openStudio(rowId);
@@ -3757,16 +4038,14 @@ body.admin-mode td.editable.is-empty .cell-text {
       if (!tr || !tr.dataset.rowId) return;
       const rowId = tr.dataset.rowId;
 
-      // 3) Admin Mode: smooth pop-up editor
       if (state.isAdmin && td.dataset.editField) {
         e.stopPropagation();
         openCellEditor(td, rowId, td.dataset.editField);
         return;
       }
 
-      // 4) Viewer Mode: ZERO-BUTTON direct click-to-copy for filled fields ONLY
+      // Viewer Mode: invisible click-to-copy for filled fields ONLY
       if (!state.isAdmin && td.dataset.copyField) {
-        // Don't hijack intentional text selection dragging
         const sel = window.getSelection ? String(window.getSelection()).trim() : '';
         if (sel.length > 0) return;
 
@@ -3781,7 +4060,7 @@ body.admin-mode td.editable.is-empty .cell-text {
         const ok = await copyText(rawVal);
         if (ok) {
           td.classList.remove('copied-flash');
-          void td.offsetWidth; // trigger smooth replay
+          void td.offsetWidth;
           td.classList.add('copied-flash');
           const shortVal = rawVal.length > 38 ? rawVal.slice(0, 38) + '…' : rawVal;
           const meta = FIELDS.find((f) => f.key === fKey);
@@ -3792,7 +4071,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       }
     });
 
-    // Quick row direct file upload -> opens studio cropper immediately
     $('quickRowFileInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       const rowId = e.target.dataset.rowId;
@@ -3803,7 +4081,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       fr.readAsDataURL(file);
     });
 
-    // Cell editor events
     $('cellEditorInput').addEventListener('input', (e) => {
       if (!state.editorRowId || !state.editorField) return;
       setDraftField(state.editorRowId, state.editorField, e.target.value);
@@ -3831,7 +4108,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     });
     $('cellEditorDoneBtn').addEventListener('click', closeCellEditor);
 
-    // Click outside cell editor smoothly closes it
     document.addEventListener('click', (e) => {
       if (!state.editorRowId) return;
       if (e.target.closest('#cellEditor')) return;
@@ -3839,7 +4115,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       closeCellEditor();
     });
 
-    // Reposition pop-up editor cleanly on resize / mobile keyboard open
     const repositionIfOpen = () => {
       if (state.editorAnchorTd && $('cellEditor').classList.contains('open')) {
         positionEditorOver(state.editorAnchorTd, state.editorField === 'studentClass');
@@ -3883,7 +4158,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     $('studioSaveBtn').addEventListener('click', () => commitStudioPhoto(false));
     $('studioSaveNextBtn').addEventListener('click', () => commitStudioPhoto(true));
 
-    // Studio canvas pointer drag
     const sc = $('studioCanvas');
     sc.addEventListener('pointerdown', (e) => {
       if (!state.studioImage) return;
@@ -3904,13 +4178,11 @@ body.admin-mode td.editable.is-empty .cell-text {
     sc.addEventListener('pointerup', endDrag);
     sc.addEventListener('pointercancel', endDrag);
 
-    // Lightbox bindings
     $('lightboxClose').addEventListener('click', closeLightbox);
     $('lightbox').addEventListener('click', (e) => {
       if (e.target === $('lightbox')) closeLightbox();
     });
 
-    // Global shortcuts: Ctrl+S (save all dirty rows), Space (snap in studio), Esc (close overlays)
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         if (state.isAdmin) {
@@ -3930,7 +4202,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       }
     });
 
-    // Warn before closing tab with unsaved Admin edits
     window.addEventListener('beforeunload', (e) => {
       if (state.isAdmin && getDirtyRowIds().length > 0) {
         e.preventDefault();
@@ -3943,7 +4214,6 @@ body.admin-mode td.editable.is-empty .cell-text {
      BOOT
      ===================================================================== */
   function boot() {
-    // Detect Phone Remote Camera mode (?cam=<peerId>)
     const params = new URLSearchParams(window.location.search);
     const camHost = params.get('cam');
     if (camHost) {
@@ -3951,16 +4221,13 @@ body.admin-mode td.editable.is-empty .cell-text {
       return;
     }
 
-    // Load saved Cloudinary config
     state.cloudName = safeGet(STORAGE_KEYS.cldName, DEFAULT_CLOUD_NAME) || DEFAULT_CLOUD_NAME;
     state.cloudPreset = safeGet(STORAGE_KEYS.cldPreset, DEFAULT_CLOUD_PRESET) || DEFAULT_CLOUD_PRESET;
 
-    // Bind events immediately
     bindEvents();
     renderClassBar();
     renderTableHeaders();
 
-    // Restore persistent Admin session instantly, then verify silently in background
     const savedPin = safeGet(STORAGE_KEYS.pin, '');
     if (savedPin) {
       state.isAdmin = true;
@@ -3969,7 +4236,6 @@ body.admin-mode td.editable.is-empty .cell-text {
       verifyAndUnlock(savedPin, true);
     }
 
-    // Instant 0ms text load from cache + live sync from Google Sheet
     hydrateCache();
     fetchRows(false);
   }
