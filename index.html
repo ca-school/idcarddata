@@ -426,82 +426,14 @@ button {
 .cld-badge.slow { background: var(--amber-soft); color: var(--amber); }
 .cld-badge.none { background: #e9edf5; color: var(--text-muted); }
 
-/* ==================== 1-QR PHONE CAMERA PANEL ==================== */
-.qr-grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-}
-
-.qr-box {
-  width: 154px;
-  height: 154px;
-  padding: 8px;
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid var(--border);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.qr-box img,
-.qr-box canvas {
-  max-width: 100%;
-  max-height: 100%;
-  display: block;
-}
-
-.qr-info {
-  flex: 1 1 260px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.qr-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.qr-sub {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-
-.qr-note {
-  font-size: 11.2px;
-  color: var(--amber);
-  background: var(--amber-soft);
-  border: 1px solid #fde68a;
-  border-radius: 8px;
-  padding: 5px 8px;
-  line-height: 1.4;
-}
-
-.qr-link-box {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  color: var(--text-muted);
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 9px;
-  word-break: break-all;
-}
-
-/* ==================== DESKTOP STUDIO (CENTERED POPUP MODAL) ==================== */
-.studio-overlay {
+/* ==================== UPLOAD PHOTOS MODULE ==================== */
+.upm-overlay {
   position: fixed;
   inset: 0;
-  z-index: 160;
-  background: rgba(10, 15, 28, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  z-index: 130;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
   padding: 14px;
@@ -510,249 +442,532 @@ button {
   transition: opacity 0.2s var(--ease);
 }
 
-.studio-overlay.open {
+.upm-overlay.open {
   opacity: 1;
   pointer-events: auto;
 }
 
-.studio-card {
+.upm-shell {
   width: 100%;
-  max-width: 540px;
-  max-height: 92vh;
-  overflow-y: auto;
-  background: #101626;
-  color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-lg);
-  padding: 14px;
-  margin: 0;
+  max-width: 780px;
+  height: min(92vh, 860px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
   box-shadow: var(--shadow-lg);
-  transform: scale(0.95) translateY(8px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(10px) scale(0.98);
   transition: transform 0.22s var(--ease);
 }
 
-.studio-overlay.open .studio-card {
-  transform: scale(1) translateY(0);
+.upm-overlay.open .upm-shell {
+  transform: translateY(0) scale(1);
 }
 
-.studio-head {
+.upm-head {
+  padding: 12px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
-.studio-title {
-  font-weight: 700;
-  font-size: 13.5px;
+.upm-title-wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
 }
 
-.studio-badge {
-  background: rgba(59, 91, 253, 0.28);
-  border: 1px solid rgba(147, 197, 253, 0.35);
-  color: #dbeafe;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
+.upm-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
 }
 
-.studio-body {
+.upm-progress-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.upm-controls {
+  padding: 10px 14px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.upm-filter-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
 }
 
-.studio-stage {
-  position: relative;
-  width: 238px;
-  height: 306px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #020617;
-  border: 2px solid rgba(255, 255, 255, 0.22);
+.upm-status-tabs {
+  display: inline-flex;
+  align-items: center;
+  background: #e9edf5;
+  padding: 2px;
+  border-radius: 9px;
+  gap: 2px;
   flex-shrink: 0;
-  user-select: none;
-  touch-action: none;
 }
 
-.studio-video,
-.studio-canvas {
+.upm-status-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  transition: all 0.14s var(--ease);
+}
+
+.upm-status-tab.active {
+  background: #fff;
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+
+.upm-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.upm-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.upm-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  transition: border-color 0.14s var(--ease), background 0.14s var(--ease);
+}
+
+.upm-row.has-photo {
+  border-color: #cdeede;
+  background: #fbfefd;
+}
+
+.upm-row .photo-box {
+  width: 42px;
+  height: 54px;
+  margin: 0;
+  border-radius: 7px;
+}
+
+.upm-done-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 1.5px solid #fff;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 8.5px;
+  font-weight: 900;
+  z-index: 5;
+}
+
+.upm-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.upm-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.upm-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  word-wrap: break-word;
+}
+
+.upm-action-btn {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-size: 11.8px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.upm-action-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.upm-btn-replace {
+  background: var(--emerald-soft);
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.upm-btn-replace:hover {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+/* ==================== 4K EXACT PASSPORT CAMERA POPUP ==================== */
+.cam4k-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #020617;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s var(--ease);
+  user-select: none;
+  overflow: hidden;
+}
+
+.cam4k-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cam4k-top {
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.94) 0%, rgba(2, 6, 23, 0.5) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 6;
+  flex-shrink: 0;
+}
+
+.cam4k-title-box {
+  min-width: 0;
+  flex: 1;
+}
+
+.cam4k-student {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cam4k-sub {
+  font-size: 11px;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+}
+
+.cam4k-res-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cam4k-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cam4k-close:hover {
+  background: rgba(239, 68, 68, 0.45);
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+.cam4k-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cam4k-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.studio-canvas {
-  cursor: grab;
-}
-
-.studio-canvas:active {
-  cursor: grabbing;
-}
-
-.passport-guide {
+.cam4k-frame {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.66);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cam4k-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
 }
 
-.passport-oval {
-  position: absolute;
-  left: 20%;
-  top: 13%;
-  width: 60%;
-  height: 58%;
-  border: 1.5px dashed rgba(255, 255, 255, 0.72);
-  border-radius: 50% 50% 46% 46%;
-  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.22);
-}
+.cam4k-corner.tl { top: -2px; left: -2px; border-top: 4px solid #fbbf24; border-left: 4px solid #fbbf24; border-top-left-radius: 8px; }
+.cam4k-corner.tr { top: -2px; right: -2px; border-top: 4px solid #fbbf24; border-right: 4px solid #fbbf24; border-top-right-radius: 8px; }
+.cam4k-corner.bl { bottom: -2px; left: -2px; border-bottom: 4px solid #fbbf24; border-left: 4px solid #fbbf24; border-bottom-left-radius: 8px; }
+.cam4k-corner.br { bottom: -2px; right: -2px; border-bottom: 4px solid #fbbf24; border-right: 4px solid #fbbf24; border-bottom-right-radius: 8px; }
 
-.passport-shoulders {
+.cam4k-frame-label {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 0;
-  height: 24%;
-  border-top: 1.5px dashed rgba(255, 255, 255, 0.55);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
-
-.passport-label {
-  position: absolute;
-  top: 8px;
+  top: -26px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
+  background: rgba(2, 6, 23, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fde68a;
   font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 8px;
+  font-weight: 700;
+  padding: 2px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
 
-.studio-controls {
-  flex: 1 1 220px;
+.cam4k-preview-img {
+  position: relative;
+  z-index: 4;
+  border-radius: 8px;
+  border: 2.5px solid #34d399;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+  object-fit: cover;
+  display: block;
+  background: #0f172a;
+}
+
+.cam4k-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.14s ease;
+}
+
+.cam4k-status-card {
+  position: absolute;
+  z-index: 8;
+  max-width: 300px;
+  width: calc(100% - 32px);
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 18px 16px;
+  text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
 }
 
-.studio-slider-row {
+.cam4k-status-msg {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.cam4k-bottom {
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(2, 6, 23, 0.94);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 6;
+  flex-shrink: 0;
+}
+
+.cam4k-zoom-row {
+  width: 100%;
+  max-width: 320px;
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 11.5px;
   color: #cbd5e1;
 }
 
-.studio-slider-row label {
-  width: 74px;
-  font-weight: 600;
-}
-
-.studio-slider-row input[type="range"] {
+.cam4k-zoom-row input[type="range"] {
   flex: 1;
-  accent-color: #60a5fa;
+  accent-color: #fbbf24;
 }
 
-.studio-btns {
+.cam4k-live-controls {
+  width: 100%;
+  max-width: 360px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
 }
 
-.studio-icon-btn {
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.1);
-  color: #f8fafc;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.cam4k-tool {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  display: grid;
+  place-items: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.14s var(--ease), transform 0.12s var(--ease), border-color 0.14s var(--ease);
+  transition: background 0.14s var(--ease), transform 0.12s var(--ease);
 }
 
-.studio-icon-btn svg {
-  width: 18px;
-  height: 18px;
+.cam4k-tool svg {
+  width: 19px;
+  height: 19px;
   display: block;
 }
 
-.studio-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.36);
+.cam4k-tool.on {
+  background: rgba(251, 191, 36, 0.28);
+  border-color: #fbbf24;
+  color: #fde68a;
 }
 
-.studio-icon-btn:active {
-  transform: scale(0.94);
+.cam4k-tool:active {
+  transform: scale(0.92);
 }
 
-.studio-icon-btn:disabled {
-  opacity: 0.38;
+.cam4k-shutter {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cam4k-shutter-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.1s var(--ease), background 0.1s var(--ease);
+}
+
+.cam4k-shutter:active .cam4k-shutter-inner {
+  transform: scale(0.86);
+  background: #fde68a;
+}
+
+.cam4k-shutter:disabled {
+  opacity: 0.35;
   cursor: not-allowed;
-  transform: none;
 }
 
-.studio-icon-btn.snap-btn {
-  width: 44px;
+.cam4k-preview-controls {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cam4k-preview-meta {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6ee7b7;
+}
+
+.cam4k-preview-btns {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+}
+
+.cam4k-preview-btns .btn {
   height: 44px;
-  border-radius: 50%;
-  background: var(--accent);
-  border-color: #93c5fd;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.cam4k-retake-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
   color: #fff;
 }
 
-.studio-icon-btn.snap-btn:hover {
-  background: var(--accent-dark);
-}
-
-.studio-icon-btn.save-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--emerald);
-  border-color: #6ee7b7;
-  color: #fff;
-}
-
-.studio-icon-btn.save-btn:hover {
-  background: #047857;
-}
-
-.studio-icon-btn.close-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: rgba(239, 68, 68, 0.2);
-  border-color: rgba(248, 113, 113, 0.35);
-  color: #fecaca;
-}
-
-.studio-icon-btn.close-btn:hover {
-  background: rgba(239, 68, 68, 0.38);
-}
-
-.studio-hint {
-  font-size: 11px;
-  color: #94a3b8;
-  line-height: 1.45;
+.cam4k-retake-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 /* ==================== MAIN NON-SLIDABLE TABLE ==================== */
@@ -1264,246 +1479,17 @@ body.admin-mode td.editable.is-empty .cell-text {
 .toast.ok { background: rgba(4, 120, 87, 0.95); }
 .toast.err { background: rgba(185, 28, 28, 0.95); }
 
-/* ==================== PHONE REMOTE CAMERA FULLSCREEN ==================== */
-.phone-cam-screen {
-  position: fixed;
-  inset: 0;
-  background: #020617;
-  color: #f8fafc;
-  display: flex;
-  flex-direction: column;
-  z-index: 300;
-  overflow: hidden;
-}
-
-.pc-top {
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  background: rgba(2, 6, 23, 0.85);
-  z-index: 4;
-}
-
-.pc-student {
-  font-size: 13px;
-  font-weight: 700;
-  color: #e2e8f0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pc-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  white-space: nowrap;
-}
-
-.pc-error-banner {
-  background: rgba(220, 38, 38, 0.9);
-  color: #fff;
-  padding: 8px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  z-index: 5;
-}
-
-.pc-viewport {
-  position: relative;
-  flex: 1;
-  display: grid;
-  place-items: center;
-  background: #000;
-  overflow: hidden;
-}
-
-.pc-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.pc-mask {
-  position: absolute;
-  width: min(78vw, 56vh);
-  aspect-ratio: 35 / 45;
-  border: 2px solid rgba(251, 191, 36, 0.92);
-  border-radius: 12px;
-  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.56);
-  pointer-events: none;
-}
-
-.pc-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px);
-  background-size: 33.33% 33.33%;
-  pointer-events: none;
-}
-
-.pc-oval {
-  position: absolute;
-  left: 19%;
-  top: 13%;
-  width: 62%;
-  height: 58%;
-  border: 1.5px dashed rgba(255, 255, 255, 0.8);
-  border-radius: 50% 50% 45% 45%;
-}
-
-.pc-bottom {
-  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
-  background: rgba(2, 6, 23, 0.9);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  z-index: 4;
-}
-
-.pc-zoom-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11.5px;
-  color: #cbd5e1;
-}
-
-.pc-zoom-row input {
-  flex: 1;
-  accent-color: #fbbf24;
-}
-
-.pc-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 12px;
-}
-
-.pc-tool {
-  border: 1px solid rgba(255,255,255,0.22);
-  background: rgba(255,255,255,0.1);
-  color: #fff;
-  height: 40px;
-  padding: 0 13px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.pc-tool.on {
-  background: rgba(251, 191, 36, 0.25);
-  border-color: #fbbf24;
-  color: #fde68a;
-}
-
-.pc-shutter {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  border: 4px solid #fff;
-  background: rgba(255, 255, 255, 0.22);
-  padding: 4px;
-  display: grid;
-  place-items: center;
-}
-
-.pc-shutter-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.1s var(--ease);
-}
-
-.pc-shutter:active .pc-shutter-inner {
-  transform: scale(0.86);
-  background: #fde68a;
-}
-
 /* ==================== MOBILE RESPONSIVE: ZERO HORIZONTAL SCROLL ==================== */
 @media (max-width: 760px) {
-  .app-shell {
-    padding: 8px 8px 56px;
+  .upm-overlay {
+    padding: 0;
   }
 
-  .toolbar-card {
-    position: static;
-    padding: 9px 10px;
-  }
-
-  .meta-pill {
-    margin-left: 0;
-    width: 100%;
-    padding-top: 2px;
-  }
-
-  .table-shell {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    overflow: visible;
-  }
-
-  table.id-table, .id-table tbody {
-    display: block;
-    width: 100%;
-  }
-
-  .id-table colgroup, .id-table thead {
-    display: none;
-  }
-
-  .id-table tbody tr {
-    display: grid;
-    grid-template-columns: 64px 1fr 1fr;
-    grid-template-areas:
-      "photo name name"
-      "photo class roll"
-      "father father father"
-      "dob phone phone"
-      "address address address"
-      "actions actions actions";
-    gap: 6px 10px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 11px 11px;
-    margin-bottom: 10px;
-    box-shadow: var(--shadow-xs);
-    align-items: start;
-  }
-
-  .id-table tbody tr.row-dirty {
-    background: #fffdf5;
-    border-left: 4px solid var(--amber);
-    box-shadow: var(--shadow-xs);
-  }
-
-  .id-table tbody tr.row-new {
-    background: #f5fff9;
-    border-left: 4px solid var(--emerald);
-    box-shadow: var(--shadow-xs);
-  }
-
-  .id-table tbody td {
-    display: block;
-    padding: 2px 4px;
-    text-align: left !important;
+  .upm-shell {
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100%;
+    border-radius: 0;
     border: none;
   }
 
@@ -1576,7 +1562,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     background: #fff !important;
   }
 
-  .app-shell, .studio-overlay, .cell-editor, .lightbox, .toast-wrap, .phone-cam-screen {
+  .app-shell, .upm-overlay, .cam4k-overlay, .cell-editor, .lightbox, .toast-wrap {
     display: none !important;
   }
 
@@ -1696,9 +1682,9 @@ body.admin-mode td.editable.is-empty .cell-text {
       <div class="toolbar-actions">
         <button type="button" id="addRowBtn" class="btn btn-primary hidden">+ Add Row</button>
         <button type="button" id="saveAllBtn" class="btn btn-amber hidden">Save All (<span id="dirtyCount">0</span>)</button>
-        <button type="button" id="phoneCamBtn" class="btn hidden">
-          <span class="status-dot" id="phoneDot"></span>
-          <span id="phoneBtnText">Phone Cam</span>
+        <button type="button" id="uploadPhotosBtn" class="btn btn-emerald hidden">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          <span>Upload Photos</span>
         </button>
         <button type="button" id="cloudinaryBtn" class="btn hidden">Cloudinary</button>
 
@@ -1757,27 +1743,6 @@ body.admin-mode td.editable.is-empty .cell-text {
         <button type="button" class="btn btn-sm" id="printCloseBtn">Close</button>
       </div>
     </div>
-
-    <!-- INLINE 1-QR PHONE CAMERA LINK PANEL -->
-    <div class="inline-panel" id="qrPanel">
-      <div class="qr-grid">
-        <div class="qr-box" id="qrBox">
-          <div class="state-spinner" style="margin:0"></div>
-        </div>
-        <div class="qr-info">
-          <div class="qr-title">1-QR Phone Camera Link <span id="qrPeerBadge" class="inline-msg"></span></div>
-          <div class="qr-sub">Scan this QR once from your phone camera (keep both tabs open). Then tap the Camera icon on any student row to shoot 35×45 passport photos straight from desktop.</div>
-          <div class="qr-note">Note: Ye live link free public relay (<code>0.peerjs.com</code>) par chalta hai. Agar Jio/Airtel alag network par link error aaye, to same WiFi/Hotspot try karein — ya seedha phone par yehi site kholkar Upload/Camera icon se save karein (wo kabhi fail nahi hota).</div>
-          <div class="qr-link-box" id="qrLinkText">Generating secure session link...</div>
-          <div class="inline-row">
-            <button type="button" class="btn btn-sm" id="copyPhoneLinkBtn">Copy Link</button>
-            <button type="button" class="btn btn-sm" id="regenQrBtn">Retry / New Link</button>
-            <button type="button" class="btn btn-danger-soft btn-sm hidden" id="disconnectPhoneBtn">Disconnect Phone</button>
-            <button type="button" class="btn btn-sm" id="qrCloseBtn">Close</button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div><!-- /.toolbar-card -->
 
   <!-- MAIN TABLE (FULL TEXT, ZERO ELLIPSIS, ZERO HORIZONTAL SCROLL) -->
@@ -1802,60 +1767,126 @@ body.admin-mode td.editable.is-empty .cell-text {
   </div>
 </div><!-- /.app-shell -->
 
-<!-- PASSPORT PHOTO STUDIO POPUP MODAL (OUTSIDE .app-shell — SINGLE STUDENT ONLY) -->
-<div class="studio-overlay" id="studioOverlay" role="dialog" aria-modal="true" aria-label="Passport camera studio">
-  <div class="studio-card" id="studioCard">
-    <div class="studio-head">
-      <div class="studio-title">
-        <span>Passport (35×45)</span>
-        <span class="studio-badge" id="studioStudentLabel">Student</span>
+<!-- ==================== UPLOAD PHOTOS MODULE ==================== -->
+<div class="upm-overlay" id="uploadPhotosOverlay" role="dialog" aria-modal="true" aria-label="Upload Photos Module">
+  <div class="upm-shell">
+    <div class="upm-head">
+      <div class="upm-title-wrap">
+        <span class="upm-title">Upload Photos</span>
+        <span class="upm-progress-pill" id="upmProgressPill">0 / 0 Uploaded</span>
       </div>
-      <button type="button" class="studio-icon-btn close-btn" id="studioCloseBtn" title="Close" aria-label="Close camera popup">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+      <button type="button" class="btn btn-sm" id="upmCloseBtn">Close</button>
     </div>
-    <div class="studio-body">
-      <div class="studio-stage" id="studioStage">
-        <video id="studioVideo" class="studio-video hidden" autoplay playsinline muted></video>
-        <canvas id="studioCanvas" class="studio-canvas hidden" width="480" height="618"></canvas>
-        <div class="passport-guide" id="studioGuide">
-          <div class="passport-oval"></div>
-          <div class="passport-shoulders"></div>
-          <div class="passport-label" id="studioStageHint">Connect phone or upload photo</div>
+
+    <div class="upm-controls">
+      <div class="upm-filter-row">
+        <div class="search-wrap" style="flex:1 1 180px;">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="text" id="upmSearchInput" class="search-input" placeholder="Search student name, roll..." autocomplete="off">
+        </div>
+        <div class="upm-status-tabs" id="upmStatusTabs">
+          <button type="button" class="upm-status-tab active" data-upm-status="ALL">All</button>
+          <button type="button" class="upm-status-tab" data-upm-status="PENDING">Pending</button>
+          <button type="button" class="upm-status-tab" data-upm-status="DONE">Uploaded</button>
         </div>
       </div>
-      <div class="studio-controls">
-        <div class="studio-btns">
-          <button type="button" class="studio-icon-btn snap-btn" id="studioSnapBtn" title="Click Photo (Space)" aria-label="Click photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          </button>
-          <button type="button" class="studio-icon-btn hidden" id="studioRetakeBtn" title="Retake Photo" aria-label="Retake photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
-          </button>
-          <label class="studio-icon-btn" title="Upload Photo File" aria-label="Upload photo file">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            <input type="file" id="studioFileInput" accept="image/*" class="hidden">
-          </label>
-          <button type="button" class="studio-icon-btn" id="studioFlipBtn" title="Flip Horizontal" aria-label="Flip image horizontally">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><polyline points="8 7 3 12 8 17 8 7"></polyline><polyline points="16 7 21 12 16 17 16 7"></polyline></svg>
-          </button>
-          <button type="button" class="studio-icon-btn save-btn" id="studioSaveBtn" title="Save Photo" aria-label="Save photo" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </button>
-        </div>
+      <div class="upm-classes" id="upmClassBar"></div>
+    </div>
 
-        <div class="studio-slider-row">
-          <label for="studioZoom">Zoom</label>
-          <input type="range" id="studioZoom" min="1" max="3.2" step="0.02" value="1">
-          <span id="studioZoomVal">1.0×</span>
-        </div>
-        <div class="studio-slider-row">
-          <label for="studioBright">Brightness</label>
-          <input type="range" id="studioBright" min="0.7" max="1.45" step="0.02" value="1">
-          <span id="studioBrightVal">100%</span>
-        </div>
+    <div class="upm-list" id="upmList"></div>
+  </div>
+</div>
 
-        <div class="studio-hint" id="studioStatusText">Drag photo to center face inside oval, then tap ✓ to save.</div>
+<!-- ==================== 4K EXACT PASSPORT CAMERA POPUP ==================== -->
+<div class="cam4k-overlay" id="cam4kOverlay" role="dialog" aria-modal="true" aria-label="4K Passport Camera">
+  <div class="cam4k-top">
+    <div class="cam4k-title-box">
+      <div class="cam4k-student" id="cam4kStudentName">Student</div>
+      <div class="cam4k-sub">
+        <span id="cam4kStudentMeta">Passport 35×45</span>
+        <span class="cam4k-res-pill" id="cam4kResPill">4K Ready</span>
+      </div>
+    </div>
+    <button type="button" class="cam4k-close" id="cam4kCloseBtn" title="Close" aria-label="Close camera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+
+  <div class="cam4k-viewport" id="cam4kViewport">
+    <video id="cam4kVideo" class="cam4k-video" autoplay playsinline muted></video>
+
+    <!-- Exact 35:45 Passport Capture Frame -->
+    <div class="cam4k-frame hidden" id="cam4kFrame">
+      <span class="cam4k-frame-label">35×45 Passport Frame</span>
+      <span class="cam4k-corner tl"></span>
+      <span class="cam4k-corner tr"></span>
+      <span class="cam4k-corner bl"></span>
+      <span class="cam4k-corner br"></span>
+      <svg style="width:100%;height:100%;opacity:0.46;" viewBox="0 0 140 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="70" cy="64" rx="31" ry="39" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="5 5"></ellipse>
+        <path d="M14 176C18 136 42 120 70 120C98 120 122 136 126 176" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="5 5"></path>
+        <line x1="20" y1="58" x2="120" y2="58" stroke="#fbbf24" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.7"></line>
+      </svg>
+    </div>
+
+    <!-- Exact Cropped 4K Capture Preview -->
+    <img id="cam4kPreview" class="cam4k-preview-img hidden" alt="Captured 4K passport preview">
+
+    <!-- Shutter Flash -->
+    <div class="cam4k-flash" id="cam4kFlash"></div>
+
+    <!-- Initializing / Error / Uploading Status Card -->
+    <div class="cam4k-status-card" id="cam4kStatusCard">
+      <div class="state-spinner" id="cam4kSpinner" style="margin:0;"></div>
+      <div class="cam4k-status-msg" id="cam4kStatusMsg">Starting 4K camera...</div>
+      <div class="inline-row hidden" id="cam4kFallbackRow" style="justify-content:center;">
+        <button type="button" class="btn btn-amber btn-sm" id="cam4kRetryBtn">Retry Camera</button>
+        <label class="btn btn-sm" style="background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3);color:#fff;">
+          Pick File
+          <input type="file" id="cam4kFileInput" accept="image/*" class="hidden">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="cam4k-bottom">
+    <div class="cam4k-zoom-row hidden" id="cam4kZoomRow">
+      <span>Zoom</span>
+      <input type="range" id="cam4kZoomInput" min="1" max="3" step="0.1" value="1">
+      <span id="cam4kZoomVal">1.0×</span>
+    </div>
+
+    <!-- Live Shutter Bar -->
+    <div class="cam4k-live-controls" id="cam4kLiveControls">
+      <button type="button" class="cam4k-tool" id="cam4kTorchBtn" title="Flash / Torch" aria-label="Toggle flash">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+      </button>
+
+      <label class="cam4k-tool" title="Pick Photo File" aria-label="Pick photo file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        <input type="file" id="cam4kFileInputBar" accept="image/*" class="hidden">
+      </label>
+
+      <button type="button" class="cam4k-shutter" id="cam4kShutterBtn" disabled aria-label="Capture 4K passport photo">
+        <span class="cam4k-shutter-inner"></span>
+      </button>
+
+      <button type="button" class="cam4k-tool" id="cam4kFlipBtn" title="Switch Front / Back Camera" aria-label="Switch camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4"></path><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg>
+      </button>
+
+      <div style="width:44px;height:44px;"></div>
+    </div>
+
+    <!-- Post-Capture Confirm Bar -->
+    <div class="cam4k-preview-controls hidden" id="cam4kPreviewControls">
+      <div class="cam4k-preview-meta" id="cam4kPreviewMeta">Exact 35×45 Crop Ready</div>
+      <div class="cam4k-preview-btns">
+        <button type="button" class="btn cam4k-retake-btn" id="cam4kRetakeBtn">Retake</button>
+        <button type="button" class="btn btn-emerald" id="cam4kUploadBtn">Upload &amp; Save</button>
       </div>
     </div>
   </div>
@@ -1889,43 +1920,6 @@ body.admin-mode td.editable.is-empty .cell-text {
     <div class="inline-row" style="justify-content:center;">
       <a id="lightboxDownload" class="btn btn-primary btn-sm" download="student_photo.jpg">Download</a>
       <button type="button" class="btn btn-sm" id="lightboxClose">Close</button>
-    </div>
-  </div>
-</div>
-
-<!-- PHONE REMOTE CAMERA FULLSCREEN (ACTIVATED BY ?cam=<peerId>) -->
-<div class="phone-cam-screen hidden" id="phoneCamScreen">
-  <div class="pc-top">
-    <div class="pc-student" id="pcStudentName">Ready for photo</div>
-    <div class="pc-status">
-      <span class="status-dot busy" id="pcStatusDot"></span>
-      <span id="pcStatusText">Connecting...</span>
-    </div>
-  </div>
-  <div class="pc-error-banner hidden" id="pcErrorBanner">
-    <span id="pcErrorText">Connection failed</span>
-    <button type="button" class="btn btn-xs" id="pcRetryBtn" style="background:#fff;color:#b91c1c;border:none;">Retry</button>
-  </div>
-  <div class="pc-viewport">
-    <video id="pcVideo" class="pc-video" autoplay playsinline muted></video>
-    <div class="pc-grid hidden" id="pcGrid"></div>
-    <div class="pc-mask">
-      <div class="pc-oval"></div>
-    </div>
-  </div>
-  <div class="pc-bottom">
-    <div class="pc-zoom-row hidden" id="pcZoomRow">
-      <span>Zoom</span>
-      <input type="range" id="pcZoomInput" min="1" max="3" step="0.1" value="1">
-      <span id="pcZoomVal">1.0×</span>
-    </div>
-    <div class="pc-controls">
-      <button type="button" class="pc-tool" id="pcTorchBtn">Flash</button>
-      <button type="button" class="pc-tool" id="pcGridBtn">Grid</button>
-      <button type="button" class="pc-shutter" id="pcShutterBtn" aria-label="Capture photo">
-        <span class="pc-shutter-inner"></span>
-      </button>
-      <button type="button" class="pc-tool" id="pcFlipBtn">Flip</button>
     </div>
   </div>
 </div>
@@ -2035,26 +2029,19 @@ body.admin-mode td.editable.is-empty .cell-text {
     editorRowId: null,
     editorField: null,
     editorAnchorTd: null,
-    peer: null,
-    peerId: '',
-    peerRetries: 0,
-    peerOpenTimer: null,
-    phoneConn: null,
-    phoneConnected: false,
-    phoneRemoteStream: null,
-    studioRowId: null,
-    studioMode: 'idle',
-    studioImage: null,
-    studioScale: 1,
-    studioBright: 1,
-    studioFlip: false,
-    studioOffX: 0,
-    studioOffY: 0,
-    studioDragging: false,
-    studioDragStartX: 0,
-    studioDragStartY: 0,
-    studioDragOrigX: 0,
-    studioDragOrigY: 0
+    upmOpen: false,
+    upmSearch: '',
+    upmClass: 'ALL',
+    upmStatus: 'ALL',
+    camRowId: null,
+    camMode: 'idle',
+    camStream: null,
+    camFacing: 'environment',
+    camTorch: false,
+    camBlob: null,
+    camPreviewUrl: '',
+    camDimsText: '',
+    camFrameRect: { fW: 0, fH: 0, fX: 0, fY: 0, vpW: 0, vpH: 0 }
   };
 
   /* =====================================================================
@@ -2142,19 +2129,6 @@ body.admin-mode td.editable.is-empty .cell-text {
 
   function makeRowId() {
     return 'stu_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-  }
-
-  function describePeerError(err) {
-    const type = String((err && err.type) || '').toLowerCase();
-    if (type === 'peer-unavailable') return 'Desktop tab band hai ya purana QR hai — naya QR scan karein';
-    if (type === 'unavailable-id') return 'Session ID busy tha — naya link ban raha hai...';
-    if (type === 'network') return 'Signaling server (0.peerjs.com) se connection tut gaya';
-    if (type === 'server-error') return '0.peerjs.com server busy/down hai — thodi der baad retry karein';
-    if (type === 'socket-error' || type === 'socket-closed') return 'Network/WiFi ne live socket roka';
-    if (type === 'webrtc') return 'Jio/Airtel NAT ne live video roka — direct snap ya same WiFi try karein';
-    if (type === 'ssl-unavailable') return 'HTTPS URL par kholein';
-    if (type === 'browser-incompatible') return 'Chrome ya Safari browser mein kholein';
-    return (err && err.message) ? err.message : 'Connection error — retry karein';
   }
 
   /* =====================================================================
@@ -2285,7 +2259,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
-    }, 45000);
+    }, 60000);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (!data || data.ok === false) throw new Error(data?.error || 'Save failed');
@@ -2319,6 +2293,15 @@ body.admin-mode td.editable.is-empty .cell-text {
     return !isCloudinaryUrl(row.photoUrl) && String(row.photoFileId || '').trim().length > 0;
   }
 
+  function rowHasPhoto(row) {
+    if (!row) return false;
+    if (state.pendingBlobs[row.rowId]) return true;
+    const url = String(row.photoUrl || '').trim();
+    if (isCloudinaryUrl(url)) return true;
+    if (url && !url.includes('drive.google.com') && !url.includes('googleusercontent.com')) return true;
+    return String(row.photoFileId || '').trim().length > 0;
+  }
+
   function getDirectPhotoSrc(row, thumb = true) {
     const pending = state.pendingBlobs[row.rowId];
     if (pending && pending.previewUrl) return pending.previewUrl;
@@ -2340,7 +2323,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     const res = await fetchWithTimeout(
       `https://api.cloudinary.com/v1_1/${encodeURIComponent(name)}/image/upload`,
       { method: 'POST', body: fd },
-      25000
+      45000
     );
     if (!res.ok) {
       let errMsg = `Cloudinary HTTP ${res.status}`;
@@ -2817,9 +2800,10 @@ body.admin-mode td.editable.is-empty .cell-text {
         tdAct.dataset.col = 'actions';
         tdAct.className = 'center';
         const isDelConfirm = state.deleteConfirmId === row.rowId;
+        const camTitle = rowHasPhoto(row) ? 'Replace Photo' : 'Capture Photo';
         tdAct.innerHTML = `<div class="act-stack">
           ${dirty ? `<button type="button" class="btn btn-amber btn-icon" data-act="save" data-id="${escHtml(row.rowId)}" title="Save Row" aria-label="Save row">${ICONS.save}</button>` : ''}
-          <button type="button" class="btn btn-icon" data-act="cam" data-id="${escHtml(row.rowId)}" title="Capture Photo" aria-label="Capture photo">${ICONS.cam}</button>
+          <button type="button" class="btn btn-icon" data-act="cam" data-id="${escHtml(row.rowId)}" title="${camTitle}" aria-label="${camTitle}">${ICONS.cam}</button>
           <button type="button" class="btn btn-icon" data-act="up" data-id="${escHtml(row.rowId)}" title="Upload Photo" aria-label="Upload photo">${ICONS.upload}</button>
           <button type="button" class="btn btn-danger-soft btn-icon${isDelConfirm ? ' del-confirm' : ''}" data-act="del" data-id="${escHtml(row.rowId)}" title="${isDelConfirm ? 'Tap again to confirm delete' : 'Delete Row'}" aria-label="${isDelConfirm ? 'Confirm delete' : 'Delete row'}">${isDelConfirm ? ICONS.confirm : ICONS.del}</button>
         </div>`;
@@ -2847,7 +2831,7 @@ body.admin-mode td.editable.is-empty .cell-text {
     document.body.classList.toggle('viewer-mode', !state.isAdmin);
 
     $('addRowBtn').classList.toggle('hidden', !state.isAdmin);
-    $('phoneCamBtn').classList.toggle('hidden', !state.isAdmin);
+    $('uploadPhotosBtn').classList.toggle('hidden', !state.isAdmin);
     $('cloudinaryBtn').classList.toggle('hidden', !state.isAdmin);
     $('logoutBtn').classList.toggle('hidden', !state.isAdmin);
     $('adminToggleBtn').classList.toggle('hidden', state.isAdmin);
@@ -2855,8 +2839,8 @@ body.admin-mode td.editable.is-empty .cell-text {
     if (!state.isAdmin) {
       closeCellEditor();
       closePanel('cloudinaryPanel');
-      closePanel('qrPanel');
-      closeStudio();
+      closeUploadPhotosModule();
+      closeCam4k();
     }
     applyFiltersAndRender();
   }
@@ -2864,7 +2848,7 @@ body.admin-mode td.editable.is-empty .cell-text {
   /* =====================================================================
      INLINE PANELS
      ===================================================================== */
-  const PANEL_IDS = ['pinPanel', 'cloudinaryPanel', 'printPanel', 'qrPanel'];
+  const PANEL_IDS = ['pinPanel', 'cloudinaryPanel', 'printPanel'];
 
   function openPanel(id) {
     PANEL_IDS.forEach((pid) => {
@@ -2945,8 +2929,8 @@ body.admin-mode td.editable.is-empty .cell-text {
     state.adminPin = '';
     safeDel(STORAGE_KEYS.pin);
     closeCellEditor();
-    closeStudio();
-    disconnectPhone();
+    closeUploadPhotosModule();
+    closeCam4k();
     updateAdminUI();
     showToast('Logged out');
   }
@@ -3259,17 +3243,19 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   async function saveRows(rowIds) {
-    if (!state.isAdmin || rowIds.length === 0) return;
+    if (!state.isAdmin || rowIds.length === 0) return false;
     closeCellEditor();
     const validIds = rowIds.filter((id) => !!getRow(id));
-    if (validIds.length === 0) return;
+    if (validIds.length === 0) return false;
 
     validIds.forEach((id) => state.savingRows.add(id));
     renderTableBody();
+    if (state.upmOpen) renderUpmList();
 
     const saveAllBtn = $('saveAllBtn');
     saveAllBtn.disabled = true;
 
+    let ok = false;
     let cldFallbackReason = '';
     try {
       const payloadRows = [];
@@ -3370,13 +3356,17 @@ body.admin-mode td.editable.is-empty .cell-text {
       } else {
         showToast(validIds.length === 1 ? 'Saved fast!' : `Saved ${validIds.length} rows!`, 'ok');
       }
+      ok = true;
     } catch (err) {
       showToast(err.message || 'Save failed', 'err', 2600);
     } finally {
       validIds.forEach((id) => state.savingRows.delete(id));
       saveAllBtn.disabled = false;
       applyFiltersAndRender();
+      if (state.upmOpen) renderUpmList();
     }
+    return ok;
+  }
   }
 
   async function deleteRow(rowId) {
@@ -3553,637 +3543,515 @@ body.admin-mode td.editable.is-empty .cell-text {
   }
 
   /* =====================================================================
-     ON-DEMAND LAZY SCRIPT LOADER (PEERJS + QRCODE)
+     UPLOAD PHOTOS MODULE (ALL STUDENTS + CAM / REPLACE PHOTO BUTTON)
      ===================================================================== */
-  function loadScriptWithFallback(urls) {
-    return new Promise((resolve, reject) => {
-      let i = 0;
-      const next = () => {
-        if (i >= urls.length) return reject(new Error('Failed to load library'));
-        const s = document.createElement('script');
-        s.src = urls[i++];
-        s.async = true;
-        s.onload = () => resolve();
-        s.onerror = () => { s.remove(); next(); };
-        document.head.appendChild(s);
-      };
-      next();
+  function openUploadPhotosModule() {
+    if (!state.isAdmin) return;
+    closeCellEditor();
+    state.upmOpen = true;
+    state.upmClass = state.selectedClass || 'ALL';
+    state.upmSearch = '';
+    $('upmSearchInput').value = '';
+    renderUpmClassBar();
+    renderUpmList();
+    $('uploadPhotosOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeUploadPhotosModule() {
+    state.upmOpen = false;
+    $('uploadPhotosOverlay').classList.remove('open');
+    if (!$('cam4kOverlay').classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function renderUpmClassBar() {
+    const bar = $('upmClassBar');
+    let html = `<button type="button" class="class-pill${state.upmClass === 'ALL' ? ' active' : ''}" data-upm-cls="ALL">All</button>`;
+    CLASSES.forEach((c) => {
+      html += `<button type="button" class="class-pill${state.upmClass === c ? ' active' : ''}" data-upm-cls="${escHtml(c)}">${escHtml(c)}</button>`;
     });
+    bar.innerHTML = html;
   }
 
-  let qrLibReady = null;
-  function ensureQrLib() {
-    if (window.QRCode) return Promise.resolve();
-    if (!qrLibReady) {
-      qrLibReady = loadScriptWithFallback([
-        'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
-        'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js'
-      ]);
-    }
-    return qrLibReady;
-  }
+  function renderUpmList() {
+    const totalCount = state.rows.length;
+    const uploadedCount = state.rows.filter(rowHasPhoto).length;
+    $('upmProgressPill').textContent = `${uploadedCount} / ${totalCount} Uploaded`;
 
-  let peerLibReady = null;
-  function ensurePeerLib() {
-    if (window.Peer) return Promise.resolve();
-    if (!peerLibReady) {
-      peerLibReady = loadScriptWithFallback([
-        'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
-        'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
-      ]);
-    }
-    return peerLibReady;
-  }
+    const q = state.upmSearch.trim().toLowerCase();
+    const list = sortRows(state.rows).filter((r) => {
+      if (state.upmClass !== 'ALL' && normalizeClass(getVal(r, 'studentClass')) !== state.upmClass) return false;
+      const done = rowHasPhoto(r);
+      if (state.upmStatus === 'PENDING' && done) return false;
+      if (state.upmStatus === 'DONE' && !done) return false;
+      if (!q) return true;
+      return FIELDS.map((f) => getVal(r, f.key)).join(' ').toLowerCase().includes(q);
+    });
 
-  // Multi-STUN configuration for cleaner NAT discovery across Indian ISPs
-  const PEER_OPTIONS = {
-    host: '0.peerjs.com',
-    port: 443,
-    path: '/',
-    secure: true,
-    debug: 0,
-    config: {
-      iceServers: [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun1.l.google.com:19302' },
-        { urls: 'stun:stun2.l.google.com:19302' },
-        { urls: 'stun:stun.cloudflare.com:3478' }
-      ]
-    }
-  };
-
-  /* =====================================================================
-     DESKTOP 1-QR PHONE CAMERA HUB (FIXED AUTO-RECONNECT & CLEAR ERRORS)
-     ===================================================================== */
-  function updatePhoneStatusUI(statusMode, label) {
-    // statusMode: 'connected' | 'waiting' | 'error' | 'idle'
-    state.phoneConnected = statusMode === 'connected';
-    const dot = $('phoneDot');
-    dot.className = 'status-dot' + (statusMode === 'connected' ? ' live' : statusMode === 'waiting' ? ' busy' : statusMode === 'error' ? ' err' : '');
-    $('phoneBtnText').textContent = statusMode === 'connected' ? 'Phone Live' : 'Phone Cam';
-    $('disconnectPhoneBtn').classList.toggle('hidden', statusMode !== 'connected');
-    const badge = $('qrPeerBadge');
-    if (label) {
-      badge.textContent = ' · ' + label;
-      badge.className = 'inline-msg ' + (statusMode === 'connected' ? 'ok' : statusMode === 'error' ? 'err' : '');
-    } else {
-      badge.textContent = '';
-    }
-  }
-
-  function buildPhoneLink(peerId) {
-    const base = window.location.href.split('?')[0].split('#')[0];
-    return `${base}?cam=${encodeURIComponent(peerId)}`;
-  }
-
-  function generateDesktopPeerId() {
-    return 'cid' + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 6);
-  }
-
-  async function initDesktopPhoneHub(forceNew = false) {
-    if (forceNew) {
-      disconnectPhone();
-      state.peerRetries = 0;
-    }
-    openPanel('qrPanel');
-
-    const qrBox = $('qrBox');
-    qrBox.innerHTML = '<div class="state-spinner" style="margin:0"></div>';
-    $('qrLinkText').textContent = 'Preparing secure link...';
-    updatePhoneStatusUI('waiting', 'Relay server se connect ho raha hai...');
-
-    try {
-      await Promise.all([ensurePeerLib(), ensureQrLib()]);
-    } catch (_) {
-      qrBox.innerHTML = '<div style="font-size:11px;color:var(--danger);text-align:center;">CDN blocked. Upload icon use karein.</div>';
-      $('qrLinkText').textContent = 'Unable to load camera relay libraries.';
-      updatePhoneStatusUI('error', 'CDN blocked');
+    const wrap = $('upmList');
+    if (list.length === 0) {
+      wrap.innerHTML = `<div class="state-box"><div class="state-title">No students here</div><div class="state-sub">${state.upmStatus === 'PENDING' ? 'Sabhi students ki photo upload ho chuki hai!' : 'Try changing search or class filter.'}</div></div>`;
       return;
     }
 
-    if (state.peer && !forceNew && !state.peer.destroyed && !state.peer.disconnected && state.peerId) {
-      renderQrCode(buildPhoneLink(state.peerId));
-      updatePhoneStatusUI(state.phoneConnected ? 'connected' : 'waiting', state.phoneConnected ? 'Connected!' : 'Waiting for phone scan...');
-      return;
-    }
+    const frag = document.createDocumentFragment();
+    const driveJobs = [];
 
-    clearTimeout(state.peerOpenTimer);
-    try { if (state.peer && !state.peer.destroyed) state.peer.destroy(); } catch (_) {}
+    list.forEach((row, idx) => {
+      const done = rowHasPhoto(row);
+      const isSaving = state.savingRows.has(row.rowId);
+      const item = document.createElement('div');
+      item.className = 'upm-row' + (done ? ' has-photo' : '');
 
-    state.peerId = generateDesktopPeerId();
-    const peer = new window.Peer(state.peerId, PEER_OPTIONS);
-    state.peer = peer;
+      // Thumbnail (exact 35:45 aspect ratio)
+      const box = document.createElement('div');
+      box.className = 'photo-box';
+      box.dataset.rowId = row.rowId;
+      const fid = String(row.photoFileId || '').trim();
+      const hasPending = !!state.pendingBlobs[row.rowId];
+      if (fid && !hasPending && !isCloudinaryUrl(row.photoUrl)) box.dataset.fid = fid;
 
-    // 14-second watchdog in case 0.peerjs.com hangs silently
-    state.peerOpenTimer = setTimeout(() => {
-      if (state.peer === peer && !peer.open) {
-        updatePhoneStatusUI('error', '0.peerjs.com slow/unreachable — "Retry / New Link" dabayein');
-      }
-    }, 14000);
-
-    peer.on('open', (id) => {
-      clearTimeout(state.peerOpenTimer);
-      state.peerId = id;
-      state.peerRetries = 0;
-      renderQrCode(buildPhoneLink(id));
-      updatePhoneStatusUI('waiting', 'Ready — Phone se QR scan karein');
-    });
-
-    peer.on('connection', (conn) => {
-      if (state.phoneConn && state.phoneConn !== conn) {
-        try { state.phoneConn.close(); } catch (_) {}
-      }
-      state.phoneConn = conn;
-
-      conn.on('open', () => {
-        updatePhoneStatusUI('connected', 'Connected!');
-        showToast('Phone camera connected!', 'ok');
-        sendStudentNameToPhone();
-        closePanel('qrPanel');
-        if (state.studioRowId && state.studioMode !== 'edit') {
-          $('studioStageHint').textContent = 'Tap Camera icon or Space';
-          $('studioSnapBtn').classList.remove('hidden');
+      const directSrc = getDirectPhotoSrc(row, true);
+      if (directSrc) {
+        attachLiveImgToBox(box, directSrc, idx < 18, hasPending);
+      } else if (fid) {
+        if (state.photoFailed.has(fid)) {
+          box.innerHTML = '<div class="photo-retry">Retry</div>';
+        } else {
+          box.classList.add('loading');
+          box.innerHTML = '<div class="photo-spinner"></div>';
+          driveJobs.push({ box, fid, isEager: idx < 18 });
         }
-      });
-
-      conn.on('data', (msg) => {
-        if (!msg) return;
-        if (msg.type === 'ping') {
-          try { conn.send({ type: 'pong' }); } catch (_) {}
-          return;
-        }
-        if (msg.type === 'photo' && msg.dataUrl) {
-          loadImageIntoStudio(msg.dataUrl);
-        }
-      });
-
-      conn.on('close', () => {
-        if (state.phoneConn === conn) {
-          state.phoneConn = null;
-          state.phoneRemoteStream = null;
-          updatePhoneStatusUI('waiting', 'Phone disconnected — dubara scan ya page refresh karein');
-        }
-      });
-
-      conn.on('error', (err) => {
-        updatePhoneStatusUI('error', describePeerError(err));
-      });
-    });
-
-    peer.on('call', (call) => {
-      call.answer();
-      call.on('stream', (stream) => {
-        state.phoneRemoteStream = stream;
-        const vid = $('studioVideo');
-        vid.srcObject = stream;
-        vid.play().catch(() => {});
-        if (state.studioRowId && !state.studioImage) {
-          showStudioLiveVideo();
-        }
-      });
-    });
-
-    peer.on('disconnected', () => {
-      if (state.peer !== peer || peer.destroyed) return;
-      if (state.peerRetries < 3) {
-        state.peerRetries++;
-        updatePhoneStatusUI('waiting', `Reconnecting (${state.peerRetries}/3)...`);
-        setTimeout(() => {
-          try { if (state.peer === peer && !peer.destroyed) peer.reconnect(); } catch (_) {}
-        }, 1800 * state.peerRetries);
       } else {
-        updatePhoneStatusUI('error', 'Server disconnected — "Retry / New Link" dabayein');
+        box.innerHTML = '<div class="photo-empty">No<br>Photo</div>';
       }
+
+      if (done && !hasPending) {
+        const tick = document.createElement('span');
+        tick.className = 'upm-done-dot';
+        tick.textContent = '✓';
+        box.appendChild(tick);
+      }
+      item.appendChild(box);
+
+      // Name & compact meta
+      const name = getVal(row, 'studentName') || 'Unnamed Student';
+      const cls = normalizeClass(getVal(row, 'studentClass'));
+      const roll = getVal(row, 'rollNo');
+      const father = getVal(row, 'fatherName');
+      const metaParts = [cls ? `Class ${cls}` : '', roll ? `Roll ${roll}` : '', father].filter(Boolean);
+
+      const info = document.createElement('div');
+      info.className = 'upm-info';
+      info.innerHTML = `<div class="upm-name">${escHtml(name)}</div><div class="upm-meta">${escHtml(metaParts.join(' · '))}</div>`;
+      item.appendChild(info);
+
+      // Action button: Cam (if empty) OR Replace Photo (once uploaded)
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.upmCam = row.rowId;
+      btn.disabled = isSaving;
+      if (isSaving) {
+        btn.className = 'btn upm-action-btn';
+        btn.textContent = 'Saving...';
+      } else if (done) {
+        btn.className = 'btn upm-action-btn upm-btn-replace';
+        btn.innerHTML = `${ICONS.cam}<span>Replace Photo</span>`;
+      } else {
+        btn.className = 'btn btn-primary upm-action-btn';
+        btn.innerHTML = `${ICONS.cam}<span>Cam</span>`;
+      }
+      item.appendChild(btn);
+
+      frag.appendChild(item);
     });
 
-    peer.on('error', (err) => {
-      clearTimeout(state.peerOpenTimer);
-      if (err && err.type === 'unavailable-id' && state.peerRetries < 3) {
-        state.peerRetries++;
-        initDesktopPhoneHub(true);
-        return;
-      }
-      const readable = describePeerError(err);
-      updatePhoneStatusUI('error', readable);
-    });
-  }
-
-  function renderQrCode(link) {
-    $('qrLinkText').textContent = link;
-    const qrBox = $('qrBox');
-    qrBox.innerHTML = '';
-    try {
-      new window.QRCode(qrBox, {
-        text: link,
-        width: 138,
-        height: 138,
-        colorDark: '#141b2d',
-        colorLight: '#ffffff',
-        correctLevel: window.QRCode.CorrectLevel.M
-      });
-    } catch (_) {
-      qrBox.innerHTML = '<div style="font-size:11px;text-align:center;">Copy link below & open on phone</div>';
-    }
-  }
-
-  function sendStudentNameToPhone() {
-    if (state.phoneConn && state.phoneConn.open && state.studioRowId) {
-      const row = getRow(state.studioRowId);
-      const label = row
-        ? [getVal(row, 'studentName') || 'Unnamed', normalizeClass(getVal(row, 'studentClass'))].filter(Boolean).join(' · ')
-        : 'Ready';
-      try { state.phoneConn.send({ type: 'student', label }); } catch (_) {}
-    }
-  }
-
-  function disconnectPhone() {
-    clearTimeout(state.peerOpenTimer);
-    try { if (state.phoneConn) state.phoneConn.close(); } catch (_) {}
-    try { if (state.peer) state.peer.destroy(); } catch (_) {}
-    state.phoneConn = null;
-    state.peer = null;
-    state.phoneRemoteStream = null;
-    state.peerId = '';
-    updatePhoneStatusUI('idle', '');
+    wrap.innerHTML = '';
+    wrap.appendChild(frag);
+    driveJobs.forEach((job) => startFastDriveLoad(job.box, job.fid, job.isEager));
   }
 
   /* =====================================================================
-     DESKTOP 35:45 PASSPORT STUDIO POPUP (SINGLE STUDENT — NO PREV/NEXT)
+     4K EXACT PASSPORT-FRAME CAMERA POPUP (35:45 NATIVE MAX QUALITY CROP)
      ===================================================================== */
-  function openStudio(rowId) {
+  function stopCam4kStream() {
+    if (state.camStream) {
+      try { state.camStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+      state.camStream = null;
+    }
+    const vid = $('cam4kVideo');
+    if (vid) vid.srcObject = null;
+    state.camTorch = false;
+    $('cam4kTorchBtn').classList.remove('on');
+  }
+
+  function layoutCam4kFrame() {
+    const vp = $('cam4kViewport');
+    const vpW = vp.clientWidth;
+    const vpH = vp.clientHeight;
+    if (!vpW || !vpH) return;
+
+    const targetRatio = 35 / 45;
+    let fW = vpW * 0.80;
+    let fH = fW / targetRatio;
+    if (fH > vpH * 0.82) {
+      fH = vpH * 0.82;
+      fW = fH * targetRatio;
+    }
+    fW = Math.max(120, Math.round(fW));
+    fH = Math.max(Math.round(120 / targetRatio), Math.round(fH));
+    const fX = Math.round((vpW - fW) / 2);
+    const fY = Math.round((vpH - fH) / 2);
+
+    state.camFrameRect = { fW, fH, fX, fY, vpW, vpH };
+
+    const frame = $('cam4kFrame');
+    frame.style.width = `${fW}px`;
+    frame.style.height = `${fH}px`;
+
+    const prev = $('cam4kPreview');
+    prev.style.width = `${fW}px`;
+    prev.style.height = `${fH}px`;
+  }
+
+  function setCam4kStatus(msg, showSpinner = false, showFallback = false) {
+    const card = $('cam4kStatusCard');
+    if (!msg) {
+      card.classList.add('hidden');
+      return;
+    }
+    card.classList.remove('hidden');
+    $('cam4kStatusMsg').textContent = msg;
+    $('cam4kSpinner').classList.toggle('hidden', !showSpinner);
+    $('cam4kFallbackRow').classList.toggle('hidden', !showFallback);
+  }
+
+  function openCam4k(rowId) {
     const row = getRow(rowId);
     if (!row) return;
     closeCellEditor();
-    state.studioRowId = rowId;
-    state.studioImage = null;
-    state.studioScale = 1;
-    state.studioBright = 1;
-    state.studioFlip = false;
-    state.studioOffX = 0;
-    state.studioOffY = 0;
+    state.camRowId = rowId;
+    state.camBlob = null;
+    if (state.camPreviewUrl) {
+      try { URL.revokeObjectURL(state.camPreviewUrl); } catch (_) {}
+      state.camPreviewUrl = '';
+    }
 
-    $('studioZoom').value = '1';
-    $('studioZoomVal').textContent = '1.0×';
-    $('studioBright').value = '1';
-    $('studioBrightVal').textContent = '100%';
-    $('studioSaveBtn').disabled = true;
-    $('studioRetakeBtn').classList.add('hidden');
+    $('cam4kStudentName').textContent = getVal(row, 'studentName') || 'Unnamed Student';
+    const meta = [normalizeClass(getVal(row, 'studentClass')), getVal(row, 'rollNo') ? `Roll ${getVal(row, 'rollNo')}` : ''].filter(Boolean).join(' · ');
+    $('cam4kStudentMeta').textContent = meta || 'Passport 35×45';
+    $('cam4kResPill').textContent = '4K Ready';
 
-    const label = [
-      getVal(row, 'studentName') || 'Unnamed',
-      normalizeClass(getVal(row, 'studentClass')),
-      getVal(row, 'rollNo') ? `#${getVal(row, 'rollNo')}` : ''
-    ].filter(Boolean).join(' · ');
-    $('studioStudentLabel').textContent = label || 'Student';
-
-    $('studioOverlay').classList.add('open');
+    $('cam4kOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
+    layoutCam4kFrame();
+    startCam4kStream();
+  }
 
-    sendStudentNameToPhone();
-    if (state.phoneRemoteStream) {
-      showStudioLiveVideo();
-    } else {
-      state.studioMode = 'idle';
-      $('studioVideo').classList.add('hidden');
-      $('studioCanvas').classList.add('hidden');
-      $('studioStageHint').textContent = state.phoneConnected ? 'Tap Camera icon or Upload' : 'Connect Phone Cam or Upload';
-      $('studioSnapBtn').classList.toggle('hidden', !state.phoneConnected);
+  function openCam4kWithFile(rowId, file) {
+    openCam4k(rowId);
+    stopCam4kStream();
+    handleCam4kFileFallback(file);
+  }
+
+  function closeCam4k() {
+    stopCam4kStream();
+    if (state.camPreviewUrl) {
+      try { URL.revokeObjectURL(state.camPreviewUrl); } catch (_) {}
+      state.camPreviewUrl = '';
+    }
+    state.camBlob = null;
+    state.camRowId = null;
+    state.camMode = 'idle';
+    $('cam4kPreview').src = '';
+    $('cam4kPreview').classList.add('hidden');
+    $('cam4kOverlay').classList.remove('open');
+    if (!state.upmOpen) {
+      document.body.style.overflow = '';
     }
   }
 
-  function showStudioLiveVideo() {
-    state.studioMode = 'live';
-    state.studioImage = null;
-    $('studioVideo').classList.remove('hidden');
-    $('studioCanvas').classList.add('hidden');
-    $('studioSnapBtn').classList.remove('hidden');
-    $('studioRetakeBtn').classList.add('hidden');
-    $('studioSaveBtn').disabled = true;
-    $('studioStageHint').textContent = 'Align face in oval · Press Space';
+  async function requestBestCameraStream(facingMode) {
+    const attempts = [
+      { video: { facingMode: { ideal: facingMode }, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false },
+      { video: { facingMode: { ideal: facingMode }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false },
+      { video: { facingMode: facingMode }, audio: false }
+    ];
+    let lastErr = null;
+    for (const constraints of attempts) {
+      try {
+        return await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (err) {
+        lastErr = err;
+        if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+          throw err;
+        }
+      }
+    }
+    throw lastErr || new Error('Camera unavailable');
   }
 
-  function closeStudio() {
-    $('studioOverlay').classList.remove('open');
-    document.body.style.overflow = '';
-    state.studioRowId = null;
-    state.studioMode = 'idle';
-    state.studioImage = null;
-  }
+  async function startCam4kStream() {
+    stopCam4kStream();
+    state.camMode = 'live';
+    $('cam4kPreview').classList.add('hidden');
+    $('cam4kPreviewControls').classList.add('hidden');
+    $('cam4kLiveControls').classList.remove('hidden');
+    $('cam4kVideo').classList.remove('hidden');
+    $('cam4kFrame').classList.add('hidden');
+    $('cam4kShutterBtn').disabled = true;
+    $('cam4kZoomRow').classList.add('hidden');
+    setCam4kStatus('Starting 4K camera...', true, false);
 
-  function loadImageIntoStudio(src) {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      state.studioImage = img;
-      state.studioMode = 'edit';
-      state.studioScale = 1;
-      state.studioBright = 1;
-      state.studioFlip = false;
-      state.studioOffX = 0;
-      state.studioOffY = 0;
-      $('studioZoom').value = '1';
-      $('studioZoomVal').textContent = '1.0×';
-      $('studioBright').value = '1';
-      $('studioBrightVal').textContent = '100%';
-      $('studioVideo').classList.add('hidden');
-      $('studioCanvas').classList.remove('hidden');
-      $('studioSnapBtn').classList.add('hidden');
-      $('studioRetakeBtn').classList.remove('hidden');
-      $('studioSaveBtn').disabled = false;
-      $('studioStageHint').textContent = 'Drag to center face';
-      drawStudioCanvas();
-    };
-    img.onerror = () => showToast('Could not read image', 'err');
-    img.src = src;
-  }
-
-  function drawStudioCanvas() {
-    const canvas = $('studioCanvas');
-    const ctx = canvas.getContext('2d');
-    const img = state.studioImage;
-    if (!img) return;
-    const cw = canvas.width;
-    const ch = canvas.height;
-    ctx.save();
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, cw, ch);
-
-    const baseScale = Math.max(cw / img.width, ch / img.height);
-    const scale = baseScale * state.studioScale;
-    const dw = img.width * scale;
-    const dh = img.height * scale;
-
-    ctx.filter = `brightness(${state.studioBright})`;
-    ctx.translate(cw / 2 + state.studioOffX, ch / 2 + state.studioOffY);
-    if (state.studioFlip) ctx.scale(-1, 1);
-    ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
-    ctx.restore();
-  }
-
-  function triggerStudioSnap() {
-    if (state.phoneConn && state.phoneConn.open) {
-      try { state.phoneConn.send({ type: 'snap' }); } catch (_) {}
-      showToast('Capturing from phone...');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setCam4kStatus('Is browser mein camera support nahi hai — HTTPS Chrome/Safari use karein ya file pick karein.', false, true);
       return;
     }
-    const vid = $('studioVideo');
-    if (state.phoneRemoteStream && vid.videoWidth > 0) {
-      const tmp = document.createElement('canvas');
-      tmp.width = vid.videoWidth;
-      tmp.height = vid.videoHeight;
-      tmp.getContext('2d').drawImage(vid, 0, 0);
-      loadImageIntoStudio(tmp.toDataURL('image/jpeg', 0.9));
-    } else {
-      $('studioFileInput').click();
+
+    try {
+      const stream = await requestBestCameraStream(state.camFacing);
+      if (!state.camRowId) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+
+      state.camStream = stream;
+      const vid = $('cam4kVideo');
+      vid.srcObject = stream;
+      vid.style.transform = state.camFacing === 'user' ? 'scaleX(-1)' : 'none';
+
+      await new Promise((resolve) => {
+        if (vid.readyState >= 1 && vid.videoWidth > 0) return resolve();
+        vid.onloadedmetadata = () => resolve();
+      });
+      await vid.play().catch(() => {});
+
+      const vw = vid.videoWidth || 0;
+      const vh = vid.videoHeight || 0;
+      const is4k = Math.max(vw, vh) >= 3200;
+      $('cam4kResPill').textContent = vw && vh ? `${is4k ? '4K · ' : ''}${vw}×${vh}` : 'Live';
+
+      // Enable hardware zoom & torch safely if supported
+      const track = stream.getVideoTracks()[0];
+      const caps = track && track.getCapabilities ? track.getCapabilities() : {};
+      if (caps.zoom && caps.zoom.max > caps.zoom.min) {
+        $('cam4kZoomRow').classList.remove('hidden');
+        $('cam4kZoomInput').min = String(caps.zoom.min);
+        $('cam4kZoomInput').max = String(Math.min(4, caps.zoom.max));
+        $('cam4kZoomInput').step = String(caps.zoom.step || 0.1);
+        $('cam4kZoomInput').value = String(caps.zoom.min);
+        $('cam4kZoomVal').textContent = `${Number(caps.zoom.min).toFixed(1)}×`;
+      }
+      $('cam4kTorchBtn').style.visibility = caps.torch ? 'visible' : 'hidden';
+
+      setCam4kStatus('', false, false);
+      layoutCam4kFrame();
+      $('cam4kFrame').classList.remove('hidden');
+      $('cam4kShutterBtn').disabled = false;
+    } catch (err) {
+      stopCam4kStream();
+      setCam4kStatus('Camera permission allow karein ya neeche "Pick File" se photo chunein.', false, true);
     }
   }
 
-  function canvasToJpegBlob(canvas, quality = 0.84) {
-    return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+  function canvasToSafe4kJpegBlob(canvas) {
+    return new Promise((resolve) => {
+      canvas.toBlob((blob) => {
+        if (blob && blob.size > 3.4 * 1024 * 1024) {
+          // Stay safely under Drive fallback 4 MB limit while keeping ultra-sharp clarity
+          canvas.toBlob((b2) => resolve(b2 || blob), 'image/jpeg', 0.85);
+        } else {
+          resolve(blob);
+        }
+      }, 'image/jpeg', 0.94);
+    });
   }
 
-  async function commitStudioPhoto() {
-    if (!state.studioRowId || !state.studioImage) return;
-    const rowId = state.studioRowId;
-    drawStudioCanvas();
-    const blob = await canvasToJpegBlob($('studioCanvas'), 0.84);
-    if (!blob) return showToast('Could not create photo', 'err');
+  function showCam4kPreview(blob, outW, outH) {
+    if (!blob) {
+      showToast('Capture failed — retry karein', 'err');
+      return;
+    }
+    if (state.camPreviewUrl) {
+      try { URL.revokeObjectURL(state.camPreviewUrl); } catch (_) {}
+    }
+    state.camBlob = blob;
+    state.camPreviewUrl = URL.createObjectURL(blob);
+    state.camMode = 'preview';
+
+    const kb = Math.round(blob.size / 1024);
+    state.camDimsText = `${outW}×${outH} px · ${kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb + ' KB'}`;
+
+    $('cam4kPreview').src = state.camPreviewUrl;
+    $('cam4kPreview').classList.remove('hidden');
+    $('cam4kVideo').classList.add('hidden');
+    $('cam4kFrame').classList.add('hidden');
+    $('cam4kZoomRow').classList.add('hidden');
+    $('cam4kLiveControls').classList.add('hidden');
+    $('cam4kPreviewControls').classList.remove('hidden');
+    $('cam4kPreviewMeta').textContent = `35×45 Passport · ${state.camDimsText}`;
+    $('cam4kUploadBtn').disabled = false;
+    $('cam4kUploadBtn').textContent = 'Upload & Save';
+    setCam4kStatus('', false, false);
+  }
+
+  async function captureCam4kPassport() {
+    const vid = $('cam4kVideo');
+    if (!state.camStream || !vid.videoWidth || !vid.videoHeight) return;
+
+    // Tactile shutter flash + soft haptic tick
+    const flash = $('cam4kFlash');
+    flash.style.opacity = '0.85';
+    setTimeout(() => { flash.style.opacity = '0'; }, 120);
+    if (navigator.vibrate) {
+      try { navigator.vibrate(35); } catch (_) {}
+    }
+
+    const vw = vid.videoWidth;
+    const vh = vid.videoHeight;
+    const { fW, fH, fX, fY, vpW, vpH } = state.camFrameRect;
+
+    // Map exact object-fit: cover visible passport frame back to raw sensor pixels
+    const vpRatio = vpW / vpH;
+    const vidRatio = vw / vh;
+    let renderScale = 1;
+    let offsetX = 0;
+    let offsetY = 0;
+    if (vidRatio > vpRatio) {
+      renderScale = vpH / vh;
+      offsetX = (vw * renderScale - vpW) / 2;
+    } else {
+      renderScale = vpW / vw;
+      offsetY = (vh * renderScale - vpH) / 2;
+    }
+
+    let sx = (fX + offsetX) / renderScale;
+    let sy = (fY + offsetY) / renderScale;
+    let sw = fW / renderScale;
+    let sh = fH / renderScale;
+
+    sx = Math.max(0, Math.min(vw - 1, sx));
+    sy = Math.max(0, Math.min(vh - 1, sy));
+    sw = Math.max(1, Math.min(vw - sx, sw));
+    sh = Math.max(1, Math.min(vh - sy, sh));
+
+    // Export at true native / 4K cropped pixel resolution with exact 35:45 aspect ratio
+    const targetRatio = 35 / 45;
+    const outH = Math.min(2800, Math.round(sh));
+    const outW = Math.round(outH * targetRatio);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, outW, outH);
+
+    if (state.camFacing === 'user') {
+      const mirroredSx = Math.max(0, Math.min(vw - sw, vw - (sx + sw)));
+      ctx.translate(outW, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(vid, mirroredSx, sy, sw, sh, 0, 0, outW, outH);
+    } else {
+      ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, outW, outH);
+    }
+
+    // Pause live video during preview so Retake is instant
+    try { vid.pause(); } catch (_) {}
+
+    const blob = await canvasToSafe4kJpegBlob(canvas);
+    showCam4kPreview(blob, outW, outH);
+  }
+
+  function handleCam4kFileFallback(file) {
+    if (!file || !state.camRowId) return;
+    const objUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = async () => {
+      const natW = img.naturalWidth || img.width;
+      const natH = img.naturalHeight || img.height;
+      const targetRatio = 35 / 45;
+      let sx = 0, sy = 0, sw = natW, sh = natH;
+      if (natW / natH > targetRatio) {
+        sw = natH * targetRatio;
+        sx = (natW - sw) / 2;
+      } else {
+        sh = natW / targetRatio;
+        sy = (natH - sh) * 0.25; // slight headroom bias for portraits
+      }
+
+      const outH = Math.min(2800, Math.round(sh));
+      const outW = Math.round(outH * targetRatio);
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+      URL.revokeObjectURL(objUrl);
+
+      const blob = await canvasToSafe4kJpegBlob(canvas);
+      showCam4kPreview(blob, outW, outH);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      showToast('Could not read image file', 'err');
+    };
+    img.src = objUrl;
+  }
+
+  function retakeCam4k() {
+    state.camBlob = null;
+    if (state.camPreviewUrl) {
+      try { URL.revokeObjectURL(state.camPreviewUrl); } catch (_) {}
+      state.camPreviewUrl = '';
+    }
+    const vid = $('cam4kVideo');
+    if (state.camStream && state.camStream.active) {
+      state.camMode = 'live';
+      $('cam4kPreview').classList.add('hidden');
+      $('cam4kPreviewControls').classList.add('hidden');
+      $('cam4kLiveControls').classList.remove('hidden');
+      vid.classList.remove('hidden');
+      $('cam4kFrame').classList.remove('hidden');
+      vid.play().catch(() => {});
+    } else {
+      startCam4kStream();
+    }
+  }
+
+  async function saveCam4kPhoto() {
+    if (!state.camRowId || !state.camBlob || state.camMode === 'uploading') return;
+    const rowId = state.camRowId;
+    const blob = state.camBlob;
+
+    state.camMode = 'uploading';
+    $('cam4kUploadBtn').disabled = true;
+    $('cam4kRetakeBtn').disabled = true;
+    setCam4kStatus('Uploading 4K passport photo...', true, false);
 
     if (state.pendingBlobs[rowId]) {
       try { URL.revokeObjectURL(state.pendingBlobs[rowId].previewUrl); } catch (_) {}
     }
     state.pendingBlobs[rowId] = { blob, previewUrl: URL.createObjectURL(blob) };
-    renderTableBody();
-    updateDirtyToolbar();
 
-    $('studioSaveBtn').disabled = true;
-    await saveRows([rowId]);
-    closeStudio();
-  }
+    const savedOk = await saveRows([rowId]);
+    $('cam4kRetakeBtn').disabled = false;
 
-  /* =====================================================================
-     PHONE REMOTE CAMERA MODE (?cam=<peerId>)
-     Fixed race condition: waits for peer.open before calling desktop!
-     ===================================================================== */
-  async function startPhoneRemoteMode(hostPeerId) {
-    $('appShell').classList.add('hidden');
-    $('phoneCamScreen').classList.remove('hidden');
-
-    const statusDot = $('pcStatusDot');
-    const statusText = $('pcStatusText');
-    const errBanner = $('pcErrorBanner');
-    const errText = $('pcErrorText');
-
-    let facing = 'environment';
-    let stream = null;
-    let torchOn = false;
-    let dataConn = null;
-    let peer = null;
-    let keepAliveTimer = null;
-    let connectWatchdog = null;
-    let retries = 0;
-
-    function setPcStatus(mode, text, errorMsg = '') {
-      statusDot.className = 'status-dot' + (mode === 'live' ? ' live' : mode === 'err' ? ' err' : ' busy');
-      statusText.textContent = text;
-      if (errorMsg) {
-        errText.textContent = errorMsg;
-        errBanner.classList.remove('hidden');
-      } else {
-        errBanner.classList.add('hidden');
-      }
+    if (savedOk) {
+      closeCam4k();
+    } else {
+      state.camMode = 'preview';
+      $('cam4kUploadBtn').disabled = false;
+      setCam4kStatus('', false, false);
     }
-
-    function sendVideoCallIfReady() {
-      if (peer && peer.open && !peer.destroyed && stream) {
-        try { peer.call(hostPeerId, stream); } catch (_) {}
-      }
-    }
-
-    async function openCamera() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setPcStatus('err', 'HTTPS needed', 'Camera ke liye HTTPS Chrome/Safari mein link kholein.');
-        return;
-      }
-      if (stream) {
-        try { stream.getTracks().forEach((t) => t.stop()); } catch (_) {}
-      }
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 1646 } },
-          audio: false
-        });
-        const vid = $('pcVideo');
-        vid.srcObject = stream;
-        await vid.play().catch(() => {});
-
-        const track = stream.getVideoTracks()[0];
-        const caps = track && track.getCapabilities ? track.getCapabilities() : {};
-        if (caps.zoom && caps.zoom.max > caps.zoom.min) {
-          $('pcZoomRow').classList.remove('hidden');
-          $('pcZoomInput').min = String(caps.zoom.min);
-          $('pcZoomInput').max = String(Math.min(4, caps.zoom.max));
-          $('pcZoomInput').step = String(caps.zoom.step || 0.1);
-          $('pcZoomInput').value = String(caps.zoom.min);
-          $('pcZoomVal').textContent = `${Number(caps.zoom.min).toFixed(1)}×`;
-        } else {
-          $('pcZoomRow').classList.add('hidden');
-        }
-        torchOn = false;
-        $('pcTorchBtn').classList.remove('on');
-        sendVideoCallIfReady();
-      } catch (_) {
-        setPcStatus('err', 'Cam blocked', 'Browser permission mein Camera Allow karein (Chrome/Safari use karein).');
-      }
-    }
-
-    function sendHighResSnap() {
-      const vid = $('pcVideo');
-      if (!vid.videoWidth || !dataConn || !dataConn.open) {
-        showToast('Desktop link connect nahi hai — Retry dabayein', 'err');
-        return;
-      }
-      const vw = vid.videoWidth;
-      const vh = vid.videoHeight;
-      const targetRatio = 35 / 45;
-      let sw = vw, sh = vh, sx = 0, sy = 0;
-      if (vw / vh > targetRatio) {
-        sw = Math.round(vh * targetRatio);
-        sx = Math.round((vw - sw) / 2);
-      } else {
-        sh = Math.round(vw / targetRatio);
-        sy = Math.round((vh - sh) / 2);
-      }
-      // Lightweight ~50-80 KB crisp JPEG so DataChannel stays instant even on mobile data
-      const outW = Math.min(720, sw);
-      const outH = Math.round(outW / targetRatio);
-      const c = document.createElement('canvas');
-      c.width = outW;
-      c.height = outH;
-      const ctx = c.getContext('2d');
-      if (facing === 'user') {
-        ctx.translate(outW, 0);
-        ctx.scale(-1, 1);
-      }
-      ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, outW, outH);
-      const dataUrl = c.toDataURL('image/jpeg', 0.82);
-      try {
-        dataConn.send({ type: 'photo', dataUrl });
-        showToast('Photo sent to desktop!', 'ok');
-        if (navigator.vibrate) navigator.vibrate(40);
-      } catch (_) {
-        showToast('Send failed — retry', 'err');
-      }
-    }
-
-    function connectToDesktop() {
-      clearTimeout(connectWatchdog);
-      clearInterval(keepAliveTimer);
-      try { if (dataConn) dataConn.close(); } catch (_) {}
-      try { if (peer && !peer.destroyed) peer.destroy(); } catch (_) {}
-      dataConn = null;
-
-      setPcStatus('busy', 'Connecting...');
-
-      peer = new window.Peer(PEER_OPTIONS);
-      connectWatchdog = setTimeout(() => {
-        if (!dataConn || !dataConn.open) {
-          setPcStatus('err', 'Timeout', 'Desktop connect nahi hua — same WiFi/Hotspot ya naya QR try karein.');
-        }
-      }, 15000);
-
-      peer.on('open', () => {
-        dataConn = peer.connect(hostPeerId, { reliable: true });
-        dataConn.on('open', () => {
-          clearTimeout(connectWatchdog);
-          retries = 0;
-          setPcStatus('live', 'Live');
-          sendVideoCallIfReady();
-          keepAliveTimer = setInterval(() => {
-            if (dataConn && dataConn.open) {
-              try { dataConn.send({ type: 'ping' }); } catch (_) {}
-            }
-          }, 15000);
-        });
-        dataConn.on('data', (msg) => {
-          if (!msg) return;
-          if (msg.type === 'snap') sendHighResSnap();
-          if (msg.type === 'student' && msg.label) $('pcStudentName').textContent = msg.label;
-        });
-        dataConn.on('close', () => {
-          clearInterval(keepAliveTimer);
-          setPcStatus('err', 'Disconnected', 'Desktop se link cut gaya — Retry dabayein.');
-        });
-        dataConn.on('error', (err) => {
-          setPcStatus('err', 'Link error', describePeerError(err));
-        });
-      });
-
-      peer.on('disconnected', () => {
-        if (peer && !peer.destroyed && retries < 2) {
-          retries++;
-          setPcStatus('busy', `Retry ${retries}/2`);
-          setTimeout(() => {
-            try { if (peer && !peer.destroyed) peer.reconnect(); } catch (_) {}
-          }, 1500);
-        }
-      });
-
-      peer.on('error', (err) => {
-        clearTimeout(connectWatchdog);
-        setPcStatus('err', 'Link error', describePeerError(err));
-      });
-    }
-
-    await openCamera();
-
-    try {
-      await ensurePeerLib();
-      connectToDesktop();
-    } catch (_) {
-      setPcStatus('err', 'Offline', 'Relay library load nahi hui — internet check karein.');
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && (!dataConn || !dataConn.open)) {
-        if (window.Peer) connectToDesktop();
-      }
-    });
-
-    $('pcRetryBtn').addEventListener('click', () => {
-      retries = 0;
-      if (window.Peer) connectToDesktop();
-      else ensurePeerLib().then(connectToDesktop).catch(() => {});
-    });
-    $('pcShutterBtn').addEventListener('click', sendHighResSnap);
-    $('pcFlipBtn').addEventListener('click', () => {
-      facing = facing === 'environment' ? 'user' : 'environment';
-      openCamera();
-    });
-    $('pcGridBtn').addEventListener('click', (e) => {
-      const g = $('pcGrid');
-      g.classList.toggle('hidden');
-      e.currentTarget.classList.toggle('on', !g.classList.contains('hidden'));
-    });
-    $('pcTorchBtn').addEventListener('click', async (e) => {
-      if (!stream) return;
-      const track = stream.getVideoTracks()[0];
-      try {
-        torchOn = !torchOn;
-        await track.applyConstraints({ advanced: [{ torch: torchOn }] });
-        e.currentTarget.classList.toggle('on', torchOn);
-      } catch (_) {
-        torchOn = false;
-        showToast('Flash not supported on this camera');
-      }
-    });
-    $('pcZoomInput').addEventListener('input', async (e) => {
-      if (!stream) return;
-      const z = Number(e.target.value);
-      $('pcZoomVal').textContent = `${z.toFixed(1)}×`;
-      const track = stream.getVideoTracks()[0];
-      try { await track.applyConstraints({ advanced: [{ zoom: z }] }); } catch (_) {}
-    });
   }
 
   /* =====================================================================
@@ -4283,19 +4151,51 @@ body.admin-mode td.editable.is-empty .cell-text {
     $('addRowBtn').addEventListener('click', addNewRow);
     $('saveAllBtn').addEventListener('click', () => saveRows(getDirtyRowIds()));
 
-    $('phoneCamBtn').addEventListener('click', () => {
-      if ($('qrPanel').classList.contains('open')) closePanel('qrPanel');
-      else initDesktopPhoneHub(false);
+    // Upload Photos Module Events
+    $('uploadPhotosBtn').addEventListener('click', openUploadPhotosModule);
+    $('upmCloseBtn').addEventListener('click', closeUploadPhotosModule);
+    $('uploadPhotosOverlay').addEventListener('click', (e) => {
+      if (e.target === $('uploadPhotosOverlay')) closeUploadPhotosModule();
     });
-    $('qrCloseBtn').addEventListener('click', () => closePanel('qrPanel'));
-    $('regenQrBtn').addEventListener('click', () => initDesktopPhoneHub(true));
-    $('disconnectPhoneBtn').addEventListener('click', () => {
-      disconnectPhone();
-      showToast('Phone disconnected');
+    $('upmSearchInput').addEventListener('input', (e) => {
+      state.upmSearch = e.target.value;
+      renderUpmList();
     });
-    $('copyPhoneLinkBtn').addEventListener('click', async () => {
-      const ok = await copyText($('qrLinkText').textContent);
-      showToast(ok ? 'Phone link copied!' : 'Copy failed', ok ? 'ok' : 'err');
+    $('upmStatusTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-upm-status]');
+      if (!btn) return;
+      state.upmStatus = btn.dataset.upmStatus;
+      $('upmStatusTabs').querySelectorAll('.upm-status-tab').forEach((t) => {
+        t.classList.toggle('active', t === btn);
+      });
+      renderUpmList();
+    });
+    $('upmClassBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-upm-cls]');
+      if (!btn) return;
+      state.upmClass = btn.dataset.upmCls;
+      renderUpmClassBar();
+      renderUpmList();
+    });
+    $('upmList').addEventListener('click', (e) => {
+      const camBtn = e.target.closest('[data-upm-cam]');
+      if (camBtn) {
+        openCam4k(camBtn.dataset.upmCam);
+        return;
+      }
+      const pBox = e.target.closest('.photo-box');
+      if (pBox) {
+        const rowId = pBox.dataset.rowId;
+        const fid = pBox.dataset.fid || '';
+        if (fid && state.photoFailed.has(fid)) {
+          state.photoFailed.delete(fid);
+          startFastDriveLoad(pBox, fid, true);
+          return;
+        }
+        const row = getRow(rowId);
+        if (row && (getDirectPhotoSrc(row, false) || fid)) openLightbox(rowId);
+        else if (row) openCam4k(rowId);
+      }
     });
 
     $('tableBody').addEventListener('click', async (e) => {
@@ -4306,11 +4206,30 @@ body.admin-mode td.editable.is-empty .cell-text {
         const id = actBtn.dataset.id;
         if (act === 'save') saveRows([id]);
         else if (act === 'del') deleteRow(id);
-        else if (act === 'cam') openStudio(id);
+        else if (act === 'cam') openCam4k(id);
         else if (act === 'up') {
           $('quickRowFileInput').dataset.rowId = id;
           $('quickRowFileInput').value = '';
           $('quickRowFileInput').click();
+        }
+        return;
+      }
+
+      const pBox = e.target.closest('.photo-box');
+      if (pBox) {
+        e.stopPropagation();
+        const rowId = pBox.dataset.rowId;
+        const fid = pBox.dataset.fid || '';
+        if (fid && state.photoFailed.has(fid)) {
+          state.photoFailed.delete(fid);
+          startFastDriveLoad(pBox, fid, true);
+          return;
+        }
+        const row = getRow(rowId);
+        if (row && (getDirectPhotoSrc(row, false) || fid)) {
+          openLightbox(rowId);
+        } else if (state.isAdmin && row) {
+          openCam4k(rowId);
         }
         return;
       }
@@ -4376,10 +4295,7 @@ body.admin-mode td.editable.is-empty .cell-text {
       const file = e.target.files && e.target.files[0];
       const rowId = e.target.dataset.rowId;
       if (!file || !rowId) return;
-      openStudio(rowId);
-      const fr = new FileReader();
-      fr.onload = () => loadImageIntoStudio(String(fr.result));
-      fr.readAsDataURL(file);
+      openCam4kWithFile(rowId, file);
     });
 
     $('cellEditorInput').addEventListener('input', (e) => {
@@ -4445,57 +4361,45 @@ body.admin-mode td.editable.is-empty .cell-text {
       window.visualViewport.addEventListener('resize', repositionIfOpen);
     }
 
-    $('studioCloseBtn').addEventListener('click', closeStudio);
-    $('studioOverlay').addEventListener('click', (e) => {
-      if (e.target === $('studioOverlay')) closeStudio();
+    // 4K Exact Passport Camera Events
+    $('cam4kCloseBtn').addEventListener('click', closeCam4k);
+    $('cam4kRetryBtn').addEventListener('click', startCam4kStream);
+    $('cam4kShutterBtn').addEventListener('click', captureCam4kPassport);
+    $('cam4kRetakeBtn').addEventListener('click', retakeCam4k);
+    $('cam4kUploadBtn').addEventListener('click', saveCam4kPhoto);
+    $('cam4kFlipBtn').addEventListener('click', () => {
+      state.camFacing = state.camFacing === 'environment' ? 'user' : 'environment';
+      startCam4kStream();
     });
-    $('studioSnapBtn').addEventListener('click', triggerStudioSnap);
-    $('studioRetakeBtn').addEventListener('click', () => {
-      if (state.phoneRemoteStream) showStudioLiveVideo();
-      else $('studioFileInput').click();
+    $('cam4kTorchBtn').addEventListener('click', async () => {
+      if (!state.camStream) return;
+      const track = state.camStream.getVideoTracks()[0];
+      try {
+        state.camTorch = !state.camTorch;
+        await track.applyConstraints({ advanced: [{ torch: state.camTorch }] });
+        $('cam4kTorchBtn').classList.toggle('on', state.camTorch);
+      } catch (_) {
+        state.camTorch = false;
+        showToast('Flash not supported');
+      }
     });
-    $('studioFileInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const fr = new FileReader();
-      fr.onload = () => loadImageIntoStudio(String(fr.result));
-      fr.readAsDataURL(file);
+    $('cam4kZoomInput').addEventListener('input', async (e) => {
+      if (!state.camStream) return;
+      const z = Number(e.target.value);
+      $('cam4kZoomVal').textContent = `${z.toFixed(1)}×`;
+      const track = state.camStream.getVideoTracks()[0];
+      try { await track.applyConstraints({ advanced: [{ zoom: z }] }); } catch (_) {}
     });
-    $('studioFlipBtn').addEventListener('click', () => {
-      state.studioFlip = !state.studioFlip;
-      drawStudioCanvas();
+    const onCam4kFile = (e) => {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (f) handleCam4kFileFallback(f);
+    };
+    $('cam4kFileInput').addEventListener('change', onCam4kFile);
+    $('cam4kFileInputBar').addEventListener('change', onCam4kFile);
+    window.addEventListener('resize', () => {
+      if (state.camRowId) layoutCam4kFrame();
     });
-    $('studioZoom').addEventListener('input', (e) => {
-      state.studioScale = Number(e.target.value);
-      $('studioZoomVal').textContent = `${state.studioScale.toFixed(1)}×`;
-      drawStudioCanvas();
-    });
-    $('studioBright').addEventListener('input', (e) => {
-      state.studioBright = Number(e.target.value);
-      $('studioBrightVal').textContent = `${Math.round(state.studioBright * 100)}%`;
-      drawStudioCanvas();
-    });
-    $('studioSaveBtn').addEventListener('click', commitStudioPhoto);
-
-    const sc = $('studioCanvas');
-    sc.addEventListener('pointerdown', (e) => {
-      if (!state.studioImage) return;
-      state.studioDragging = true;
-      state.studioDragStartX = e.clientX;
-      state.studioDragStartY = e.clientY;
-      state.studioDragOrigX = state.studioOffX;
-      state.studioDragOrigY = state.studioOffY;
-      sc.setPointerCapture(e.pointerId);
-    });
-    sc.addEventListener('pointermove', (e) => {
-      if (!state.studioDragging) return;
-      state.studioOffX = state.studioDragOrigX + (e.clientX - state.studioDragStartX) * 1.65;
-      state.studioOffY = state.studioDragOrigY + (e.clientY - state.studioDragStartY) * 1.65;
-      drawStudioCanvas();
-    });
-    const endDrag = () => { state.studioDragging = false; };
-    sc.addEventListener('pointerup', endDrag);
-    sc.addEventListener('pointercancel', endDrag);
 
     $('lightboxClose').addEventListener('click', closeLightbox);
     $('lightbox').addEventListener('click', (e) => {
@@ -4510,14 +4414,15 @@ body.admin-mode td.editable.is-empty .cell-text {
           if (ids.length > 0) saveRows(ids);
         }
       } else if (e.key === 'Escape') {
-        closeLightbox();
-        closeCellEditor();
-        closeStudio();
-      } else if (e.code === 'Space' && state.studioRowId && state.studioMode === 'live') {
+        if ($('lightbox').classList.contains('open')) closeLightbox();
+        else if ($('cam4kOverlay').classList.contains('open')) closeCam4k();
+        else if (state.editorRowId) closeCellEditor();
+        else if (state.upmOpen) closeUploadPhotosModule();
+      } else if (e.code === 'Space' && state.camRowId && state.camMode === 'live') {
         const tag = (document.activeElement && document.activeElement.tagName) || '';
         if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
           e.preventDefault();
-          triggerStudioSnap();
+          captureCam4kPassport();
         }
       }
     });
@@ -4534,13 +4439,6 @@ body.admin-mode td.editable.is-empty .cell-text {
      BOOT
      ===================================================================== */
   function boot() {
-    const params = new URLSearchParams(window.location.search);
-    const camHost = params.get('cam');
-    if (camHost) {
-      startPhoneRemoteMode(camHost);
-      return;
-    }
-
     state.cloudName = safeGet(STORAGE_KEYS.cldName, DEFAULT_CLOUD_NAME) || DEFAULT_CLOUD_NAME;
     state.cloudPreset = safeGet(STORAGE_KEYS.cldPreset, DEFAULT_CLOUD_PRESET) || DEFAULT_CLOUD_PRESET;
 
