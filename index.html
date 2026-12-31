@@ -1931,6 +1931,17 @@ body.admin-mode td.editable.is-empty .cell-text {
     return idx === -1 ? 999 : idx;
   }
 
+  /**
+   * Auto-formats DOB digits into DD-MM-YYYY (2-2-4) format while typing or pasting.
+   * Keeps up to 8 numeric digits only and avoids trapping trailing dashes on backspace.
+   */
+  function formatDobInput(val) {
+    const digits = String(val ?? '').replace(/\D/g, '').slice(0, 8);
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 4) return `${digits.slice(0, 2)}-${digits.slice(2)}`;
+    return `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+  }
+
   function getRow(rowId) {
     return state.rows.find((r) => r.rowId === rowId) || null;
   }
@@ -2955,11 +2966,18 @@ body.admin-mode td.editable.is-empty .cell-text {
     } else {
       $('cellEditorPills').classList.add('hidden');
       $('cellEditorTextWrap').classList.remove('hidden');
-      $('cellEditorKeys').textContent = fieldKey === 'address' ? 'Tab: next · Ctrl+Enter: done' : 'Tab: next · Enter: done';
+      $('cellEditorKeys').textContent = fieldKey === 'address'
+        ? 'Tab: next · Ctrl+Enter: done'
+        : fieldKey === 'dob'
+          ? 'Auto DD-MM-YYYY · Tab: next · Enter: done'
+          : 'Tab: next · Enter: done';
 
       const ta = $('cellEditorInput');
-      ta.value = curVal;
-      ta.setAttribute('inputmode', fieldKey === 'parentPhone' ? 'tel' : 'text');
+      ta.value = fieldKey === 'dob' && /^\d{1,8}$/.test(curVal.trim())
+        ? formatDobInput(curVal)
+        : curVal;
+      ta.setAttribute('inputmode', fieldKey === 'parentPhone' ? 'tel' : fieldKey === 'dob' ? 'numeric' : 'text');
+      ta.placeholder = fieldKey === 'dob' ? 'DD-MM-YYYY' : '';
 
       positionEditorOver(td, false);
       autoSizeEditorTextarea();
@@ -4083,7 +4101,25 @@ body.admin-mode td.editable.is-empty .cell-text {
 
     $('cellEditorInput').addEventListener('input', (e) => {
       if (!state.editorRowId || !state.editorField) return;
-      setDraftField(state.editorRowId, state.editorField, e.target.value);
+      let val = e.target.value;
+      if (state.editorField === 'dob') {
+        const el = e.target;
+        const rawPos = el.selectionStart ?? val.length;
+        const digitsBefore = val.slice(0, rawPos).replace(/\D/g, '').length;
+        val = formatDobInput(val);
+        if (el.value !== val) {
+          el.value = val;
+          // Restore caret right after the same digit count so mid-text edits stay smooth
+          let newPos = 0;
+          let seen = 0;
+          while (newPos < val.length && seen < digitsBefore) {
+            if (/\d/.test(val[newPos])) seen++;
+            newPos++;
+          }
+          try { el.setSelectionRange(newPos, newPos); } catch (_) {}
+        }
+      }
+      setDraftField(state.editorRowId, state.editorField, val);
       autoSizeEditorTextarea();
     });
     $('cellEditorInput').addEventListener('keydown', (e) => {
